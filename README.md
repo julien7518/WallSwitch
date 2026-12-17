@@ -34,6 +34,14 @@
 
 _WallSwitch is currently not notarized. If macOS blocks the app, right-click it and select Open._
 
+## Benchmark
+
+- Idle CPU usage : 0.0%
+- Peak CPU Usage : 0.5%
+- Memory : 35.6 Mb
+
+Measured on MacBook Pro M4 Pro, MacOS 27.3
+
 ## Development
 
 Requires macOS and Xcode.

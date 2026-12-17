@@ -10,6 +10,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: NSWindow?
     private var statusItem: NSStatusItem?
     private var appearanceMenuItem: NSMenuItem?
+    private var language = AppLanguage.current
+    private var defaultsObserver: NSObjectProtocol?
 
     static func main() {
         let app = NSApplication.shared
@@ -28,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.preferences = preferences
         preferences.activate()
         installMainMenu()
+        observeLanguageChanges()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -141,7 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
 
         let openItem = NSMenuItem(
-            title: "Open WallSwitch",
+            title: localized("Open WallSwitch"),
             action: #selector(openFromStatusItem),
             keyEquivalent: ""
         )
@@ -151,7 +154,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(
-            title: "Quit WallSwitch",
+            title: localized("Quit WallSwitch"),
             action: #selector(quitFromStatusItem),
             keyEquivalent: "q"
         )
@@ -164,7 +167,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let target: AppearanceMode =
             SystemAppearance.current == .dark ? .light : .dark
         appearanceMenuItem?.title =
-            target == .dark ? "Switch to Dark Mode" : "Switch to Light Mode"
+            target == .dark
+            ? localized("Switch to Dark Mode")
+            : localized("Switch to Light Mode")
         appearanceMenuItem?.image = NSImage(
             systemSymbolName: target == .dark ? "moon.fill" : "sun.max.fill",
             accessibilityDescription: nil
@@ -183,11 +188,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showAppearanceError() {
         let alert = NSAlert()
-        alert.messageText = "Couldn't change the appearance."
-        alert.informativeText =
+        alert.messageText = localized("Couldn't change the appearance.")
+        alert.informativeText = localized(
             "Allow WallSwitch to control System Events in System Settings > Privacy & Security > Automation."
+        )
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: localized("OK"))
         alert.runModal()
     }
 
@@ -226,40 +232,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - Main menu
 
     private func installMainMenu() {
-        let appName =
-            Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
-            ?? "WallSwitch"
         let mainMenu = NSMenu()
 
         let appMenuItem = NSMenuItem()
         mainMenu.addItem(appMenuItem)
         let appMenu = NSMenu()
         appMenu.addItem(
-            withTitle: "About \(appName)",
+            withTitle: localized("About WallSwitch"),
             action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
             keyEquivalent: ""
         )
         appMenu.addItem(.separator())
         appMenu.addItem(
-            withTitle: "Hide \(appName)",
+            withTitle: localized("Hide WallSwitch"),
             action: #selector(NSApplication.hide(_:)),
             keyEquivalent: "h"
         )
         let hideOthersItem = NSMenuItem(
-            title: "Hide Others",
+            title: localized("Hide Others"),
             action: #selector(NSApplication.hideOtherApplications(_:)),
             keyEquivalent: "h"
         )
         hideOthersItem.keyEquivalentModifierMask = [.command, .option]
         appMenu.addItem(hideOthersItem)
         appMenu.addItem(
-            withTitle: "Show All",
+            withTitle: localized("Show All"),
             action: #selector(NSApplication.unhideAllApplications(_:)),
             keyEquivalent: ""
         )
         appMenu.addItem(.separator())
         appMenu.addItem(
-            withTitle: "Quit \(appName)",
+            withTitle: localized("Quit WallSwitch"),
             action: #selector(NSApplication.terminate(_:)),
             keyEquivalent: "q"
         )
@@ -267,14 +270,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let windowMenuItem = NSMenuItem()
         mainMenu.addItem(windowMenuItem)
-        let windowMenu = NSMenu(title: "Window")
+        let windowMenu = NSMenu(title: localized("Window"))
         windowMenu.addItem(
-            withTitle: "Close",
+            withTitle: localized("Close"),
             action: #selector(NSWindow.performClose(_:)),
             keyEquivalent: "w"
         )
         windowMenu.addItem(
-            withTitle: "Minimize",
+            withTitle: localized("Minimize"),
             action: #selector(NSWindow.performMiniaturize(_:)),
             keyEquivalent: "m"
         )
@@ -282,6 +285,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.windowsMenu = windowMenu
 
         NSApp.mainMenu = mainMenu
+    }
+
+    // MARK: - Localization
+
+    private func localized(_ key: String.LocalizationValue) -> String {
+        String(localized: key, locale: AppLanguage.currentLocale)
+    }
+
+    /// AppKit menus and alerts don't read SwiftUI's environment locale, so
+    /// rebuild them when the stored language preference changes.
+    private func observeLanguageChanges() {
+        defaultsObserver = NotificationCenter.default.addObserver(
+            forName: UserDefaults.didChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.applyLanguageIfNeeded()
+            }
+        }
+    }
+
+    private func applyLanguageIfNeeded() {
+        let current = AppLanguage.current
+        guard current != language else { return }
+        language = current
+        installMainMenu()
+        if let statusItem {
+            statusItem.menu = makeStatusMenu()
+        }
     }
 }
 

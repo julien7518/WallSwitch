@@ -11,17 +11,19 @@ final class Preferences {
         static let showMenuBarIcon = "showMenuBarIcon"
     }
 
-    private static let approvalIssue =
+    private static let approvalIssue: LocalizedStringResource =
         "Allow WallSwitch in System Settings > General > Login Items."
-    private static let moveToApplicationsIssue =
+    private static let moveToApplicationsIssue: LocalizedStringResource =
         "Move WallSwitch to Applications to enable open at login."
-    private static let setupFailureIssue = "Couldn't enable open at login."
-    private static let disableFailureIssue = "Couldn't disable open at login."
+    private static let setupFailureIssue: LocalizedStringResource =
+        "Couldn't enable open at login."
+    private static let disableFailureIssue: LocalizedStringResource =
+        "Couldn't disable open at login."
 
     private(set) var openAtLogin = false
     private(set) var showDockIcon: Bool
     private(set) var showMenuBarIcon: Bool
-    private(set) var loginIssue: String?
+    private(set) var loginIssue: LocalizedStringResource?
 
     @ObservationIgnored var onPresenceChange: (() -> Void)?
 
@@ -207,7 +209,7 @@ extension Preferences {
         openAtLogin: Bool = true,
         showDockIcon: Bool = false,
         showMenuBarIcon: Bool = true,
-        loginIssue: String? = nil
+        loginIssue: LocalizedStringResource? = nil
     ) -> Preferences {
         let defaults = UserDefaults(suiteName: "com.julien.WallSwitch.preview")!
         defaults.set(showDockIcon, forKey: Key.showDockIcon)

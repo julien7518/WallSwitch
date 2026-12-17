@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 final class AppModel {
     struct Slot {
         var wallpaper: StoredWallpaper?
-        var importError: String?
+        var importError: LocalizedStringResource?
         var isUnavailable = false
         var isBusy = false
         /// Incremented whenever the stored file is replaced, so views can
@@ -18,7 +18,7 @@ final class AppModel {
     private(set) var light: Slot
     private(set) var dark: Slot
     private(set) var currentMode: AppearanceMode
-    private(set) var applyIssue: String?
+    private(set) var applyIssue: LocalizedStringResource?
 
     private let library: WallpaperLibrary
     private let applier: WallpaperApplier
@@ -84,8 +84,13 @@ final class AppModel {
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
         panel.canCreateDirectories = false
-        panel.prompt = "Choose"
-        panel.message = "Choose an image for \(mode.title)."
+        let locale = AppLanguage.currentLocale
+        let modeTitle = mode.title(in: locale)
+        panel.prompt = String(localized: "Choose", locale: locale)
+        panel.message = String(
+            localized: "Choose an image for \(modeTitle).",
+            locale: locale
+        )
 
         guard panel.runModal() == .OK, let url = panel.url else { return }
         importImage(url, for: mode)
@@ -130,7 +135,11 @@ final class AppModel {
                     apply(stored, force: true)
                 }
             case .failure(let error):
-                update(mode) { $0.importError = error.localizedDescription }
+                update(mode) {
+                    $0.importError =
+                        (error as? WallpaperLibraryError)?.message
+                        ?? WallpaperLibraryError.storageUnavailable.message
+                }
             }
         }
     }
@@ -169,7 +178,7 @@ extension AppModel {
         light: Slot? = nil,
         dark: Slot? = nil,
         currentMode: AppearanceMode = .light,
-        applyIssue: String? = nil
+        applyIssue: LocalizedStringResource? = nil
     ) -> AppModel {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("WallSwitchPreviewLibrary", isDirectory: true)
