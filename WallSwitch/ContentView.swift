@@ -351,9 +351,16 @@ private struct WallpaperPreview: View {
             if url != nil {
                 switch phase {
                 case .loaded(let image):
-                    Image(nsImage: image)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
+                    GeometryReader { proxy in
+                        Image(nsImage: image)
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(
+                                width: proxy.size.width,
+                                height: proxy.size.height
+                            )
+                            .clipped()
+                    }
                 case .failed:
                     placeholder(
                         symbol: "exclamationmark.triangle",
