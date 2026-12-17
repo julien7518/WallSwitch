@@ -78,7 +78,11 @@ struct ContentView: View {
                 .resizable()
                 .interpolation(.high)
                 .frame(width: 40, height: 40)
-                .shadow(color: .black.opacity(colorScheme == .dark ? 0.45 : 0.18), radius: 10, y: 4)
+                .shadow(
+                    color: .black.opacity(colorScheme == .dark ? 0.45 : 0.18),
+                    radius: 10,
+                    y: 4
+                )
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("WallSwitch")
@@ -163,8 +167,11 @@ struct ContentView: View {
     }
 
     private var versionText: String {
-        guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
-              !version.isEmpty
+        guard
+            let version = Bundle.main.object(
+                forInfoDictionaryKey: "CFBundleShortVersionString"
+            ) as? String,
+            !version.isEmpty
         else {
             return ""
         }
@@ -211,7 +218,10 @@ private struct WallpaperCard: View {
                     .background(mode.accent.opacity(0.15), in: Circle())
                     .overlay {
                         Circle()
-                            .strokeBorder(mode.accent.opacity(0.18), lineWidth: 0.5)
+                            .strokeBorder(
+                                mode.accent.opacity(0.18),
+                                lineWidth: 0.5
+                            )
                     }
 
                 Text(mode.title)
@@ -338,13 +348,19 @@ private struct WallpaperPreview: View {
                         .resizable()
                         .aspectRatio(contentMode: .fill)
                 case .failed:
-                    placeholder(symbol: "exclamationmark.triangle", text: "Image unavailable")
+                    placeholder(
+                        symbol: "exclamationmark.triangle",
+                        text: "Image unavailable"
+                    )
                 case .idle, .loading:
                     ProgressView()
                         .controlSize(.small)
                 }
             } else if isUnavailable {
-                placeholder(symbol: "exclamationmark.triangle", text: "Image unavailable")
+                placeholder(
+                    symbol: "exclamationmark.triangle",
+                    text: "Image unavailable"
+                )
             } else if isConfigured {
                 placeholder(symbol: "photo", text: "Preview unavailable")
             } else {
@@ -358,9 +374,16 @@ private struct WallpaperPreview: View {
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(Color.white.opacity(colorScheme == .dark ? 0.16 : 0.40), lineWidth: 1)
+                .strokeBorder(
+                    Color.white.opacity(colorScheme == .dark ? 0.16 : 0.40),
+                    lineWidth: 1
+                )
         }
-        .shadow(color: .black.opacity(colorScheme == .dark ? 0.30 : 0.10), radius: 8, y: 3)
+        .shadow(
+            color: .black.opacity(colorScheme == .dark ? 0.30 : 0.10),
+            radius: 8,
+            y: 3
+        )
         .task(id: url) {
             await load()
         }
@@ -410,7 +433,10 @@ private struct RemoveButton: View {
                 }
                 .overlay {
                     Circle()
-                        .strokeBorder(Color.primary.opacity(isHovered ? 0.14 : 0.08), lineWidth: 1)
+                        .strokeBorder(
+                            Color.primary.opacity(isHovered ? 0.14 : 0.08),
+                            lineWidth: 1
+                        )
                 }
                 .contentShape(Circle())
         }
@@ -441,7 +467,10 @@ private struct SettingRow: View {
                 }
                 .overlay {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.5)
+                        .strokeBorder(
+                            Color.primary.opacity(0.06),
+                            lineWidth: 0.5
+                        )
                 }
 
             Text(title)
@@ -558,7 +587,11 @@ private struct GlassPillButtonStyle: ButtonStyle {
                 Capsule(style: .continuous)
                     .strokeBorder(stroke, lineWidth: 1)
             }
-            .shadow(color: .black.opacity(colorScheme == .dark ? 0.20 : 0.08), radius: 3, y: 1)
+            .shadow(
+                color: .black.opacity(colorScheme == .dark ? 0.20 : 0.08),
+                radius: 3,
+                y: 1
+            )
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
@@ -592,10 +625,13 @@ private struct GlassPillButtonStyle: ButtonStyle {
     }
 }
 
-private extension View {
+extension View {
     @ViewBuilder
-    func glassCard(cornerRadius: CGFloat) -> some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+    fileprivate func glassCard(cornerRadius: CGFloat) -> some View {
+        let shape = RoundedRectangle(
+            cornerRadius: cornerRadius,
+            style: .continuous
+        )
         if #available(macOS 26.0, *) {
             self.glassEffect(.regular, in: shape)
         } else {
@@ -609,22 +645,22 @@ private extension View {
     }
 }
 
-private extension AppearanceMode {
-    var symbolName: String {
+extension AppearanceMode {
+    fileprivate var symbolName: String {
         switch self {
         case .light: "sun.max.fill"
         case .dark: "moon.stars.fill"
         }
     }
 
-    var accent: Color {
+    fileprivate var accent: Color {
         switch self {
         case .light: Color(red: 0.95, green: 0.60, blue: 0.16)
         case .dark: Color(red: 0.53, green: 0.59, blue: 0.97)
         }
     }
 
-    var placeholderGradient: LinearGradient {
+    fileprivate var placeholderGradient: LinearGradient {
         switch self {
         case .light:
             LinearGradient(

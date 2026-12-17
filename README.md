@@ -34,7 +34,8 @@ immédiatement.
 - **Icône du Dock :** bascule la politique d'activation entre accessoire
   (aucun icône Dock) et application normale.
 - **Icône de la barre de menus :** ajoute/retire un `NSStatusItem` avec le menu
-  Open / Quit.
+  Switch to Dark/Light Mode, Open / Quit. Le basculement d'apparence passe par
+  System Events ; macOS demande l'autorisation Automatisation au premier usage.
 
 ## Stockage et fiabilité
 

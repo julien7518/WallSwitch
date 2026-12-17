@@ -99,7 +99,9 @@ final class AppModel {
 
         let library = self.library
         Task {
-            let result: Result<StoredWallpaper, Error> = await Task.detached(priority: .userInitiated) {
+            let result: Result<StoredWallpaper, Error> = await Task.detached(
+                priority: .userInitiated
+            ) {
                 Result { try library.importImage(from: url, for: mode) }
             }.value
 
@@ -132,7 +134,8 @@ final class AppModel {
         mode == .light ? light : dark
     }
 
-    private func update(_ mode: AppearanceMode, _ change: (inout Slot) -> Void) {
+    private func update(_ mode: AppearanceMode, _ change: (inout Slot) -> Void)
+    {
         var value = slot(for: mode)
         change(&value)
         switch mode {

@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var preferences: Preferences?
     private var window: NSWindow?
     private var statusItem: NSStatusItem?
+    private var appearanceMenuItem: NSMenuItem?
 
     static func main() {
         let app = NSApplication.shared
@@ -37,11 +38,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Closing the window must not stop the appearance observer.
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+    func applicationShouldTerminateAfterLastWindowClosed(
+        _ sender: NSApplication
+    ) -> Bool {
         false
     }
 
-    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+    func applicationShouldHandleReopen(
+        _ sender: NSApplication,
+        hasVisibleWindows flag: Bool
+    ) -> Bool {
         showMainWindow()
         return true
     }
@@ -58,9 +64,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func makeMainWindow(preferences: Preferences) -> NSWindow {
-        let hosting = NSHostingController(rootView: ContentView(model: model, preferences: preferences))
+        let hosting = NSHostingController(
+            rootView: ContentView(model: model, preferences: preferences)
+        )
         let window = NSWindow(contentViewController: hosting)
-        window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
+        window.styleMask = [
+            .titled, .closable, .miniaturizable, .fullSizeContentView,
+        ]
         window.title = "WallSwitch"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
@@ -80,7 +90,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func applyPresence() {
         guard let preferences else { return }
 
-        let policy: NSApplication.ActivationPolicy = preferences.showDockIcon ? .regular : .accessory
+        let policy: NSApplication.ActivationPolicy =
+            preferences.showDockIcon ? .regular : .accessory
         if NSApp.activationPolicy() != policy {
             NSApp.setActivationPolicy(policy)
             if let window, window.isVisible {
@@ -100,7 +111,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func makeStatusItem() -> NSStatusItem {
-        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        let item = NSStatusBar.system.statusItem(
+            withLength: NSStatusItem.squareLength
+        )
         let image = NSImage(
             systemSymbolName: "circle.lefthalf.filled",
             accessibilityDescription: "WallSwitch"
@@ -113,6 +126,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeStatusMenu() -> NSMenu {
         let menu = NSMenu()
+        menu.delegate = self
+
+        let appearanceItem = NSMenuItem(
+            title: "",
+            action: #selector(toggleAppearanceFromStatusItem),
+            keyEquivalent: ""
+        )
+        appearanceItem.target = self
+        menu.addItem(appearanceItem)
+        appearanceMenuItem = appearanceItem
+        updateAppearanceMenuItem()
+
+        menu.addItem(.separator())
+
         let openItem = NSMenuItem(
             title: "Open WallSwitch",
             action: #selector(openFromStatusItem),
@@ -120,7 +147,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         openItem.target = self
         menu.addItem(openItem)
+
         menu.addItem(.separator())
+
         let quitItem = NSMenuItem(
             title: "Quit WallSwitch",
             action: #selector(quitFromStatusItem),
@@ -129,6 +158,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quitItem.target = self
         menu.addItem(quitItem)
         return menu
+    }
+
+    private func updateAppearanceMenuItem() {
+        let target: AppearanceMode =
+            SystemAppearance.current == .dark ? .light : .dark
+        appearanceMenuItem?.title =
+            target == .dark ? "Switch to Dark Mode" : "Switch to Light Mode"
+        appearanceMenuItem?.image = NSImage(
+            systemSymbolName: target == .dark ? "moon.fill" : "sun.max.fill",
+            accessibilityDescription: nil
+        )
+    }
+
+    @objc private func toggleAppearanceFromStatusItem() {
+        let target: AppearanceMode =
+            SystemAppearance.current == .dark ? .light : .dark
+        guard SystemAppearance.set(target) else {
+            showAppearanceError()
+            return
+        }
+        updateAppearanceMenuItem()
+    }
+
+    private func showAppearanceError() {
+        let alert = NSAlert()
+        alert.messageText = "Couldn't change the appearance."
+        alert.informativeText =
+            "Allow WallSwitch to control System Events in System Settings > Privacy & Security > Automation."
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: "OK")
+        alert.runModal()
     }
 
     @objc private func openFromStatusItem() {
@@ -148,8 +208,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// the window.
     private static func shouldShowWindowOnLaunch() -> Bool {
         let launchEvent = NSAppleEventManager.shared().currentAppleEvent
-        let launchedAsLoginItem = launchEvent?
-            .attributeDescriptor(forKeyword: AEKeyword(keyAELaunchedAsLogInItem)) != nil
+        let launchedAsLoginItem =
+            launchEvent?
+            .attributeDescriptor(
+                forKeyword: AEKeyword(keyAELaunchedAsLogInItem)
+            ) != nil
         if launchedAsLoginItem {
             return false
         }
@@ -163,7 +226,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - Main menu
 
     private func installMainMenu() {
-        let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "WallSwitch"
+        let appName =
+            Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
+            ?? "WallSwitch"
         let mainMenu = NSMenu()
 
         let appMenuItem = NSMenuItem()
@@ -228,5 +293,11 @@ extension AppDelegate: NSWindowDelegate {
                 self?.window = nil
             }
         }
+    }
+}
+
+extension AppDelegate: NSMenuDelegate {
+    func menuWillOpen(_ menu: NSMenu) {
+        updateAppearanceMenuItem()
     }
 }
