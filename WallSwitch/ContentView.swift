@@ -683,3 +683,39 @@ extension AppearanceMode {
         }
     }
 }
+
+// MARK: - Previews
+
+#if DEBUG
+#Preview("Main Window") {
+    ContentView(
+        model: AppModel.preview(currentMode: .light),
+        preferences: Preferences.preview(
+            openAtLogin: false,
+            showMenuBarIcon: false
+        )
+    )
+    .background(Color(nsColor: .windowBackgroundColor))
+    .preferredColorScheme(.light)
+}
+
+#Preview("Main Window — Issues") {
+    ContentView(
+        model: AppModel.preview(
+            light: AppModel.Slot(
+                isUnavailable: true
+            ),
+            dark: AppModel.Slot(
+                importError: "This image format isn't supported."
+            ),
+            currentMode: .light,
+            applyIssue: "The wallpaper couldn't be changed."
+        ),
+        preferences: Preferences.preview(
+            loginIssue: "Move WallSwitch to Applications to enable open at login."
+        )
+    )
+    .background(Color(nsColor: .windowBackgroundColor))
+    .preferredColorScheme(.light)
+}
+#endif

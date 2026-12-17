@@ -72,6 +72,10 @@ nonisolated struct WallpaperLibrary: Sendable {
         )
     }
 
+    init(directory: URL) {
+        self.directory = directory
+    }
+
     nonisolated func storedWallpaper(for mode: AppearanceMode)
         -> StoredWallpaper?
     {

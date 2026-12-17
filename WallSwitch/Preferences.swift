@@ -26,9 +26,16 @@ final class Preferences {
     @ObservationIgnored var onPresenceChange: (() -> Void)?
 
     private let defaults: UserDefaults
+    private let allowsSystemChanges: Bool
 
-    init(defaults: UserDefaults = .standard) {
+    init(
+        defaults: UserDefaults = .standard,
+        openAtLogin: Bool = false,
+        allowsSystemChanges: Bool = true
+    ) {
         self.defaults = defaults
+        self.allowsSystemChanges = allowsSystemChanges
+        self.openAtLogin = openAtLogin
         showDockIcon = defaults.bool(forKey: Key.showDockIcon)
         showMenuBarIcon = defaults.bool(forKey: Key.showMenuBarIcon)
     }
@@ -71,6 +78,12 @@ final class Preferences {
 
     func setOpenAtLogin(_ enabled: Bool) {
         guard enabled != openAtLogin else { return }
+
+        guard allowsSystemChanges else {
+            openAtLogin = enabled
+            loginIssue = nil
+            return
+        }
 
         if enabled && !Self.isInApplicationsFolder {
             refreshLoginItemStatus()
@@ -127,6 +140,7 @@ final class Preferences {
     func setShowDockIcon(_ enabled: Bool) {
         guard enabled != showDockIcon else { return }
         showDockIcon = enabled
+        guard allowsSystemChanges else { return }
         defaults.set(enabled, forKey: Key.showDockIcon)
         onPresenceChange?()
     }
@@ -134,6 +148,7 @@ final class Preferences {
     func setShowMenuBarIcon(_ enabled: Bool) {
         guard enabled != showMenuBarIcon else { return }
         showMenuBarIcon = enabled
+        guard allowsSystemChanges else { return }
         defaults.set(enabled, forKey: Key.showMenuBarIcon)
         onPresenceChange?()
     }
@@ -184,3 +199,26 @@ final class Preferences {
         return folder == "/Applications" || folder == home + "/Applications"
     }
 }
+
+#if DEBUG
+extension Preferences {
+    /// A side-effect-free preferences object for SwiftUI previews.
+    static func preview(
+        openAtLogin: Bool = true,
+        showDockIcon: Bool = false,
+        showMenuBarIcon: Bool = true,
+        loginIssue: String? = nil
+    ) -> Preferences {
+        let defaults = UserDefaults(suiteName: "com.julien.WallSwitch.preview")!
+        defaults.set(showDockIcon, forKey: Key.showDockIcon)
+        defaults.set(showMenuBarIcon, forKey: Key.showMenuBarIcon)
+        let preferences = Preferences(
+            defaults: defaults,
+            openAtLogin: openAtLogin,
+            allowsSystemChanges: false
+        )
+        preferences.loginIssue = loginIssue
+        return preferences
+    }
+}
+#endif

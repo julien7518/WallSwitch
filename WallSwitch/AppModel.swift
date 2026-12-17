@@ -19,19 +19,28 @@ final class AppModel {
 
     private let library: WallpaperLibrary
     private let applier: WallpaperApplier
+    private let appliesWallpapers: Bool
     private var observer: AppearanceObserver?
     private var hasStarted = false
 
-    init(library: WallpaperLibrary = WallpaperLibrary()) {
+    init(
+        library: WallpaperLibrary = WallpaperLibrary(),
+        light: Slot? = nil,
+        dark: Slot? = nil,
+        currentMode: AppearanceMode? = nil,
+        appliesWallpapers: Bool = true
+    ) {
         self.library = library
         self.applier = WallpaperApplier()
-        light = Slot(wallpaper: library.storedWallpaper(for: .light))
-        dark = Slot(wallpaper: library.storedWallpaper(for: .dark))
-        currentMode = SystemAppearance.current
+        self.light = light ?? Slot(wallpaper: library.storedWallpaper(for: .light))
+        self.dark = dark ?? Slot(wallpaper: library.storedWallpaper(for: .dark))
+        self.currentMode = currentMode ?? SystemAppearance.current
+        self.appliesWallpapers = appliesWallpapers
     }
 
     /// Starts watching the system. Safe to call more than once.
     func start() {
+        guard appliesWallpapers else { return }
         guard !hasStarted else { return }
         hasStarted = true
 
@@ -123,6 +132,10 @@ final class AppModel {
     }
 
     private func apply(_ wallpaper: StoredWallpaper, force: Bool) {
+        guard appliesWallpapers else {
+            applyIssue = nil
+            return
+        }
         if applier.apply(wallpaper.url, force: force) {
             applyIssue = nil
         } else {
@@ -144,3 +157,27 @@ final class AppModel {
         }
     }
 }
+
+#if DEBUG
+extension AppModel {
+    /// A side-effect-free model for SwiftUI previews.
+    static func preview(
+        light: Slot? = nil,
+        dark: Slot? = nil,
+        currentMode: AppearanceMode = .light,
+        applyIssue: String? = nil
+    ) -> AppModel {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("WallSwitchPreviewLibrary", isDirectory: true)
+        let model = AppModel(
+            library: WallpaperLibrary(directory: directory),
+            light: light ?? Slot(),
+            dark: dark ?? Slot(),
+            currentMode: currentMode,
+            appliesWallpapers: false
+        )
+        model.applyIssue = applyIssue
+        return model
+    }
+}
+#endif
