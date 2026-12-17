@@ -3,7 +3,8 @@ name: Bug report
 about: Report a bug or unexpected behavior
 title: "[Bug]: "
 labels: bug
-assignees: ""
+type: Bug
+assignees: julien7518
 ---
 
 ## Description
