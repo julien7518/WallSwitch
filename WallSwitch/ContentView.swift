@@ -238,7 +238,8 @@ private struct WallpaperCard: View {
                 mode: mode,
                 url: slot.isUnavailable ? nil : slot.wallpaper?.url,
                 isConfigured: slot.wallpaper != nil,
-                isUnavailable: slot.isUnavailable
+                isUnavailable: slot.isUnavailable,
+                revision: slot.revision
             )
             .frame(height: 144)
 
@@ -318,6 +319,7 @@ private struct WallpaperPreview: View {
     let url: URL?
     let isConfigured: Bool
     let isUnavailable: Bool
+    let revision: Int
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var phase: Phase = .idle
@@ -327,6 +329,11 @@ private struct WallpaperPreview: View {
         case loading
         case loaded(NSImage)
         case failed
+    }
+
+    private struct LoadID: Hashable {
+        let url: URL?
+        let revision: Int
     }
 
     private var isEmpty: Bool {
@@ -384,7 +391,7 @@ private struct WallpaperPreview: View {
             radius: 8,
             y: 3
         )
-        .task(id: url) {
+        .task(id: LoadID(url: url, revision: revision)) {
             await load()
         }
     }
