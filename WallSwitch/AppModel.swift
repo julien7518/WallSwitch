@@ -10,6 +10,9 @@ final class AppModel {
         var importError: String?
         var isUnavailable = false
         var isBusy = false
+        /// Incremented whenever the stored file is replaced, so views can
+        /// reload the preview even when the file URL stays the same.
+        var revision = 0
     }
 
     private(set) var light: Slot
@@ -121,6 +124,7 @@ final class AppModel {
                 update(mode) {
                     $0.wallpaper = stored
                     $0.isUnavailable = false
+                    $0.revision += 1
                 }
                 if SystemAppearance.current == mode {
                     apply(stored, force: true)
