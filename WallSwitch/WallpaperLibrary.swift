@@ -22,7 +22,9 @@ enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    nonisolated var displayNameKey: String { "wallpaper.\(rawValue).displayName" }
+    nonisolated var displayNameKey: String {
+        "wallpaper.\(rawValue).displayName"
+    }
 }
 
 nonisolated struct StoredWallpaper: Equatable, Sendable {
@@ -57,28 +59,41 @@ nonisolated struct WallpaperLibrary: Sendable {
     let directory: URL
 
     init() {
-        let support = (try? FileManager.default.url(
-            for: .applicationSupportDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: true
-        )) ?? FileManager.default.temporaryDirectory
-        directory = support.appendingPathComponent("Wallpapers", isDirectory: true)
+        let support =
+            (try? FileManager.default.url(
+                for: .applicationSupportDirectory,
+                in: .userDomainMask,
+                appropriateFor: nil,
+                create: true
+            )) ?? FileManager.default.temporaryDirectory
+        directory = support.appendingPathComponent(
+            "Wallpapers",
+            isDirectory: true
+        )
     }
 
-    nonisolated func storedWallpaper(for mode: AppearanceMode) -> StoredWallpaper? {
+    nonisolated func storedWallpaper(for mode: AppearanceMode)
+        -> StoredWallpaper?
+    {
         guard let url = storedFile(for: mode) else { return nil }
-        let name = UserDefaults.standard.string(forKey: mode.displayNameKey) ?? url.lastPathComponent
+        let name =
+            UserDefaults.standard.string(forKey: mode.displayNameKey)
+            ?? url.lastPathComponent
         return StoredWallpaper(url: url, displayName: name)
     }
 
-    nonisolated func importImage(from source: URL, for mode: AppearanceMode) throws -> StoredWallpaper {
+    nonisolated func importImage(from source: URL, for mode: AppearanceMode)
+        throws -> StoredWallpaper
+    {
         let scoped = source.startAccessingSecurityScopedResource()
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
 
-        guard let values = try? source.resourceValues(forKeys: [.isRegularFileKey, .isReadableKey]),
-              values.isRegularFile == true,
-              values.isReadable != false
+        guard
+            let values = try? source.resourceValues(forKeys: [
+                .isRegularFileKey, .isReadableKey,
+            ]),
+            values.isRegularFile == true,
+            values.isReadable != false
         else {
             throw WallpaperLibraryError.notReadable
         }
@@ -87,19 +102,27 @@ nonisolated struct WallpaperLibrary: Sendable {
 
         let fileManager = FileManager.default
         do {
-            try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+            try fileManager.createDirectory(
+                at: directory,
+                withIntermediateDirectories: true
+            )
         } catch {
             throw WallpaperLibraryError.storageUnavailable
         }
 
         let fileName = "\(mode.filePrefix).\(Self.fileExtension(for: source))"
         let destination = directory.appendingPathComponent(fileName)
-        let temporary = directory.appendingPathComponent(".import-\(UUID().uuidString)")
+        let temporary = directory.appendingPathComponent(
+            ".import-\(UUID().uuidString)"
+        )
 
         do {
             try fileManager.copyItem(at: source, to: temporary)
             if fileManager.fileExists(atPath: destination.path) {
-                _ = try fileManager.replaceItemAt(destination, withItemAt: temporary)
+                _ = try fileManager.replaceItemAt(
+                    destination,
+                    withItemAt: temporary
+                )
             } else {
                 try fileManager.moveItem(at: temporary, to: destination)
             }
@@ -109,22 +132,36 @@ nonisolated struct WallpaperLibrary: Sendable {
         }
 
         // Remove a previous copy that had a different extension.
-        if let files = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) {
+        if let files = try? fileManager.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: nil
+        ) {
             for file in files
             where file.lastPathComponent.hasPrefix(mode.filePrefix + ".")
-                && file.lastPathComponent != fileName {
+                && file.lastPathComponent != fileName
+            {
                 try? fileManager.removeItem(at: file)
             }
         }
 
-        UserDefaults.standard.set(source.lastPathComponent, forKey: mode.displayNameKey)
-        return StoredWallpaper(url: destination, displayName: source.lastPathComponent)
+        UserDefaults.standard.set(
+            source.lastPathComponent,
+            forKey: mode.displayNameKey
+        )
+        return StoredWallpaper(
+            url: destination,
+            displayName: source.lastPathComponent
+        )
     }
 
     nonisolated func removeWallpaper(for mode: AppearanceMode) {
         let fileManager = FileManager.default
-        if let files = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) {
-            for file in files where file.lastPathComponent.hasPrefix(mode.filePrefix + ".") {
+        if let files = try? fileManager.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: nil
+        ) {
+            for file in files
+            where file.lastPathComponent.hasPrefix(mode.filePrefix + ".") {
                 try? fileManager.removeItem(at: file)
             }
         }
@@ -132,16 +169,19 @@ nonisolated struct WallpaperLibrary: Sendable {
     }
 
     private nonisolated func storedFile(for mode: AppearanceMode) -> URL? {
-        guard let files = try? FileManager.default.contentsOfDirectory(
-            at: directory,
-            includingPropertiesForKeys: [.contentModificationDateKey],
-            options: [.skipsHiddenFiles]
-        ) else {
+        guard
+            let files = try? FileManager.default.contentsOfDirectory(
+                at: directory,
+                includingPropertiesForKeys: [.contentModificationDateKey],
+                options: [.skipsHiddenFiles]
+            )
+        else {
             return nil
         }
 
         let prefix = mode.filePrefix + "."
-        return files
+        return
+            files
             .filter { $0.lastPathComponent.hasPrefix(prefix) }
             .max { lhs, rhs in
                 modificationDate(of: lhs) < modificationDate(of: rhs)
@@ -149,14 +189,17 @@ nonisolated struct WallpaperLibrary: Sendable {
     }
 
     private nonisolated func modificationDate(of url: URL) -> Date {
-        (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+        (try? url.resourceValues(forKeys: [.contentModificationDateKey])
+            .contentModificationDate) ?? .distantPast
     }
 
     private nonisolated static func validateImage(at url: URL) throws {
-        guard let source = CGImageSourceCreateWithURL(
-            url as CFURL,
-            [kCGImageSourceShouldCache: false] as CFDictionary
-        ), CGImageSourceGetCount(source) > 0 else {
+        guard
+            let source = CGImageSourceCreateWithURL(
+                url as CFURL,
+                [kCGImageSourceShouldCache: false] as CFDictionary
+            ), CGImageSourceGetCount(source) > 0
+        else {
             throw WallpaperLibraryError.unsupportedImage
         }
 
@@ -168,16 +211,23 @@ nonisolated struct WallpaperLibrary: Sendable {
             kCGImageSourceThumbnailMaxPixelSize: 64,
             kCGImageSourceShouldCacheImmediately: true,
         ]
-        guard CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) != nil else {
+        guard
+            CGImageSourceCreateThumbnailAtIndex(
+                source,
+                0,
+                options as CFDictionary
+            ) != nil
+        else {
             throw WallpaperLibraryError.unsupportedImage
         }
     }
 
     private nonisolated static func fileExtension(for url: URL) -> String {
         if let source = CGImageSourceCreateWithURL(url as CFURL, nil),
-           let type = CGImageSourceGetType(source),
-           let uniformType = UTType(type as String),
-           let preferred = uniformType.preferredFilenameExtension {
+            let type = CGImageSourceGetType(source),
+            let uniformType = UTType(type as String),
+            let preferred = uniformType.preferredFilenameExtension
+        {
             return preferred
         }
         let existing = url.pathExtension.lowercased()

@@ -21,41 +21,51 @@ final class AppearanceObserver {
         // It is the notification every wallpaper utility relies on and is
         // delivered without polling.
         let distributed = DistributedNotificationCenter.default()
-        tokens.append(distributed.addObserver(
-            forName: Notification.Name("AppleInterfaceThemeChangedNotification"),
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.onChange() }
-        })
+        tokens.append(
+            distributed.addObserver(
+                forName: Notification.Name(
+                    "AppleInterfaceThemeChangedNotification"
+                ),
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.onChange() }
+            }
+        )
 
         let workspace = NSWorkspace.shared.notificationCenter
 
         // The appearance may have changed while the Mac was asleep.
-        tokens.append(workspace.addObserver(
-            forName: NSWorkspace.didWakeNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.onChange() }
-        })
+        tokens.append(
+            workspace.addObserver(
+                forName: NSWorkspace.didWakeNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.onChange() }
+            }
+        )
 
         // Displays added, removed, or reconfigured need the current image.
-        tokens.append(NotificationCenter.default.addObserver(
-            forName: NSApplication.didChangeScreenParametersNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.onChange() }
-        })
+        tokens.append(
+            NotificationCenter.default.addObserver(
+                forName: NSApplication.didChangeScreenParametersNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.onChange() }
+            }
+        )
 
         // Logging back in (or fast user switching) restores the desktop.
-        tokens.append(workspace.addObserver(
-            forName: NSWorkspace.sessionDidBecomeActiveNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.onChange() }
-        })
+        tokens.append(
+            workspace.addObserver(
+                forName: NSWorkspace.sessionDidBecomeActiveNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.onChange() }
+            }
+        )
     }
 }

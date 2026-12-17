@@ -11,8 +11,10 @@ final class Preferences {
         static let showMenuBarIcon = "showMenuBarIcon"
     }
 
-    private static let approvalIssue = "Allow WallSwitch in System Settings > General > Login Items."
-    private static let moveToApplicationsIssue = "Move WallSwitch to Applications to enable open at login."
+    private static let approvalIssue =
+        "Allow WallSwitch in System Settings > General > Login Items."
+    private static let moveToApplicationsIssue =
+        "Move WallSwitch to Applications to enable open at login."
     private static let setupFailureIssue = "Couldn't enable open at login."
     private static let disableFailureIssue = "Couldn't disable open at login."
 
@@ -53,10 +55,13 @@ final class Preferences {
             if !Self.isInApplicationsFolder {
                 // Only point out the location when the app hasn't been set up
                 // yet; don't nag after the user deliberately turned it off.
-                loginIssue = defaults.bool(forKey: Key.didSetupLoginItem)
+                loginIssue =
+                    defaults.bool(forKey: Key.didSetupLoginItem)
                     ? nil
                     : Self.moveToApplicationsIssue
-            } else if loginIssue == Self.approvalIssue || loginIssue == Self.moveToApplicationsIssue {
+            } else if loginIssue == Self.approvalIssue
+                || loginIssue == Self.moveToApplicationsIssue
+            {
                 loginIssue = nil
             }
         @unknown default:
@@ -101,7 +106,8 @@ final class Preferences {
                 loginIssue = Self.setupFailureIssue
             }
         } else {
-            if service.status == .enabled || service.status == .requiresApproval {
+            if service.status == .enabled || service.status == .requiresApproval
+            {
                 do {
                     try service.unregister()
                 } catch {

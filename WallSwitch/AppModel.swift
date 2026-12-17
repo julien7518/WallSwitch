@@ -14,6 +14,7 @@ final class AppModel {
 
     private(set) var light: Slot
     private(set) var dark: Slot
+    private(set) var currentMode: AppearanceMode
     private(set) var applyIssue: String?
 
     private let library: WallpaperLibrary
@@ -26,6 +27,7 @@ final class AppModel {
         self.applier = WallpaperApplier()
         light = Slot(wallpaper: library.storedWallpaper(for: .light))
         dark = Slot(wallpaper: library.storedWallpaper(for: .dark))
+        currentMode = SystemAppearance.current
     }
 
     /// Starts watching the system. Safe to call more than once.
@@ -45,6 +47,7 @@ final class AppModel {
     /// appearance changes, on wake, on login, and when displays change.
     func reconcile() {
         let mode = SystemAppearance.current
+        currentMode = mode
         guard let wallpaper = slot(for: mode).wallpaper else {
             applyIssue = nil
             return
@@ -96,7 +99,9 @@ final class AppModel {
 
         let library = self.library
         Task {
-            let result: Result<StoredWallpaper, Error> = await Task.detached(priority: .userInitiated) {
+            let result: Result<StoredWallpaper, Error> = await Task.detached(
+                priority: .userInitiated
+            ) {
                 Result { try library.importImage(from: url, for: mode) }
             }.value
 
@@ -129,7 +134,8 @@ final class AppModel {
         mode == .light ? light : dark
     }
 
-    private func update(_ mode: AppearanceMode, _ change: (inout Slot) -> Void) {
+    private func update(_ mode: AppearanceMode, _ change: (inout Slot) -> Void)
+    {
         var value = slot(for: mode)
         change(&value)
         switch mode {
