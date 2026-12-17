@@ -58,11 +58,19 @@ immédiatement.
 
 ## Interface
 
-Une seule fenêtre, deux colonnes (Light Mode / Dark Mode) avec aperçu
-(vignette décodée en 1200 px max, chargée hors du thread principal et libérée
-avec la fenêtre), nom du fichier, « Choose Image… » et « Remove ». En dessous :
-les interrupteurs « Open at login », « Show icon in Dock », « Show icon in menu
-bar » et le bouton « Quit WallSwitch ». Aucune sidebar, aucune animation.
+Une seule fenêtre compacte, sans sidebar, à fond translucide (vibrancy macOS) :
+
+- deux cartes Light Mode / Dark Mode avec aperçu (vignette décodée en 1200 px
+  max, chargée hors du thread principal et libérée avec la fenêtre), nom du
+  fichier, « Choose Image… » et « Remove ». Un badge « Active » indique
+  l'apparence système en cours ;
+- une carte de réglages avec les interrupteurs « Open at login », « Show icon
+  in Dock » et « Show icon in menu bar », puis le bouton « Quit WallSwitch ».
+
+Sur macOS 26 et ultérieur, les cartes et le bouton Quit utilisent Liquid Glass
+(`glassEffect`, `GlassEffectContainer`, `.buttonStyle(.glass)`). Les versions
+antérieures utilisent des matériaux translucides natifs. Les transitions se
+limitent aux retours d'appui et de survol.
 
 ## Compiler et installer
 

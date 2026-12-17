@@ -60,8 +60,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func makeMainWindow(preferences: Preferences) -> NSWindow {
         let hosting = NSHostingController(rootView: ContentView(model: model, preferences: preferences))
         let window = NSWindow(contentViewController: hosting)
-        window.styleMask = [.titled, .closable, .miniaturizable]
-        window.title = "Dynamic Wallpaper"
+        window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
+        window.title = "WallSwitch"
+        window.titleVisibility = .hidden
+        window.titlebarAppearsTransparent = true
+        window.isMovableByWindowBackground = true
+        window.backgroundColor = .clear
+        window.isOpaque = false
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.setContentSize(hosting.view.fittingSize)
