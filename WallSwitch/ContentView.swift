@@ -62,7 +62,6 @@ struct ContentView: View {
 
             footer
                 .padding(.horizontal, 24)
-                .padding(.top, 12)
         }
         .padding(.bottom, 20)
         .frame(width: 600)
