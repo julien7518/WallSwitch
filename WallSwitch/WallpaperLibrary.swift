@@ -8,11 +8,17 @@ enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
 
     nonisolated var id: String { rawValue }
 
-    nonisolated var title: String {
+    nonisolated var title: LocalizedStringResource {
         switch self {
         case .light: "Light Mode"
         case .dark: "Dark Mode"
         }
+    }
+
+    nonisolated func title(in locale: Locale) -> String {
+        var resource = title
+        resource.locale = locale
+        return String(localized: resource)
     }
 
     nonisolated var filePrefix: String {
@@ -32,12 +38,12 @@ nonisolated struct StoredWallpaper: Equatable, Sendable {
     let displayName: String
 }
 
-nonisolated enum WallpaperLibraryError: LocalizedError {
+nonisolated enum WallpaperLibraryError: Error {
     case notReadable
     case unsupportedImage
     case storageUnavailable
 
-    var errorDescription: String? {
+    var message: LocalizedStringResource {
         switch self {
         case .notReadable:
             "The file can't be read."

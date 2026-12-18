@@ -28,11 +28,20 @@
 
 ## Installation
 
-1. Download the latest version from [Releases](https://github.com/julien7518/WallSwitch/releases/latest).
-2. Move `WallSwitch.app` to `/Applications`.
-3. Open the app and choose your wallpapers.
+1. Download the latest `WallSwitch-X.Y.Z-macOS.dmg` from [Releases](https://github.com/julien7518/WallSwitch/releases/latest).
+2. Open the DMG.
+3. Drag `WallSwitch.app` into the `Applications` folder.
+4. Open WallSwitch from `Applications`.
 
-_WallSwitch is currently not notarized. If macOS blocks the app, right-click it and select Open._
+_WallSwitch is not notarized. On first launch, macOS Gatekeeper may block the app. Right-click (or Control-click) `WallSwitch.app` in `Applications`, choose **Open**, then confirm **Open** in the dialog. This is only required the first time._
+
+## Benchmark
+
+- Idle CPU usage : 0.0%
+- Peak CPU Usage : 0.5%
+- Memory : 35.6 Mb
+
+Measured on MacBook Pro M4 Pro, MacOS 27.3
 
 ## Development
 

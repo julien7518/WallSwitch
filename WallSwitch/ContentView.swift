@@ -6,6 +6,8 @@ struct ContentView: View {
     let preferences: Preferences
 
     @Environment(\.colorScheme) private var colorScheme
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage =
+        .system
 
     var body: some View {
         VStack(spacing: 0) {
@@ -48,7 +50,7 @@ struct ContentView: View {
                         .foregroundStyle(.orange)
                         .help(issue)
                 } else {
-                    Text(" ")
+                    Text(verbatim: " ")
                 }
             }
             .font(.system(size: 11, weight: .medium))
@@ -60,7 +62,6 @@ struct ContentView: View {
 
             footer
                 .padding(.horizontal, 24)
-                .padding(.top, 12)
         }
         .padding(.bottom, 20)
         .frame(width: 600)
@@ -70,6 +71,7 @@ struct ContentView: View {
         .onAppear {
             model.start()
         }
+        .environment(\.locale, language.locale ?? .autoupdatingCurrent)
     }
 
     private var header: some View {
@@ -85,7 +87,7 @@ struct ContentView: View {
                 )
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("WallSwitch")
+                Text(verbatim: "WallSwitch")
                     .font(.system(size: 18, weight: .semibold))
                 Text("Follows your system appearance")
                     .font(.system(size: 11.5))
@@ -128,15 +130,21 @@ struct ContentView: View {
                     set: { preferences.setShowMenuBarIcon($0) }
                 )
             )
+
+            SettingsDivider()
+
+            LanguageSettingRow(language: $language)
         }
         .glassCard(cornerRadius: 20)
     }
 
     private var footer: some View {
         HStack(alignment: .center) {
-            Text(versionText)
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(.tertiary)
+            if let version {
+                Text("Version \(version)")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.tertiary)
+            }
 
             Spacer(minLength: 0)
 
@@ -166,16 +174,16 @@ struct ContentView: View {
             .font(.system(size: 12, weight: .semibold))
     }
 
-    private var versionText: String {
+    private var version: String? {
         guard
             let version = Bundle.main.object(
                 forInfoDictionaryKey: "CFBundleShortVersionString"
             ) as? String,
             !version.isEmpty
         else {
-            return ""
+            return nil
         }
-        return "Version \(version)"
+        return version
     }
 
     private func quit() {
@@ -183,13 +191,13 @@ struct ContentView: View {
     }
 
     @ViewBuilder
-    private func statusLine(_ issue: String?) -> some View {
+    private func statusLine(_ issue: LocalizedStringResource?) -> some View {
         Group {
             if let issue {
                 Label(issue, systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
             } else {
-                Text(" ")
+                Text(verbatim: " ")
             }
         }
         .font(.system(size: 11, weight: .medium))
@@ -248,10 +256,13 @@ private struct WallpaperCard: View {
                     Label(error, systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
                         .help(error)
-                } else {
-                    Text(slot.wallpaper?.displayName ?? "No image selected")
+                } else if let wallpaper = slot.wallpaper {
+                    Text(wallpaper.displayName)
                         .foregroundStyle(.secondary)
-                        .help(slot.wallpaper?.displayName ?? "")
+                        .help(wallpaper.displayName)
+                } else {
+                    Text("No image selected")
+                        .foregroundStyle(.secondary)
                 }
             }
             .font(.system(size: 11))
@@ -403,7 +414,10 @@ private struct WallpaperPreview: View {
         }
     }
 
-    private func placeholder(symbol: String, text: String) -> some View {
+    private func placeholder(
+        symbol: String,
+        text: LocalizedStringResource
+    ) -> some View {
         VStack(spacing: 6) {
             Image(systemName: symbol)
                 .font(.system(size: 20, weight: .medium))
@@ -430,7 +444,7 @@ private struct WallpaperPreview: View {
 }
 
 private struct RemoveButton: View {
-    let label: String
+    let label: LocalizedStringResource
     let action: () -> Void
 
     @State private var isHovered = false
@@ -466,39 +480,82 @@ private struct RemoveButton: View {
 
 private struct SettingRow: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringResource
     @Binding var isOn: Bool
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: icon)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.secondary)
-                .frame(width: 26, height: 26)
-                .background {
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(Color.primary.opacity(0.06))
-                }
-                .overlay {
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(
-                            Color.primary.opacity(0.06),
-                            lineWidth: 0.5
-                        )
-                }
+            SettingIcon(icon: icon)
 
             Text(title)
                 .font(.system(size: 13, weight: .medium))
 
             Spacer(minLength: 8)
 
-            Toggle(title, isOn: $isOn)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.regular)
+            Toggle(isOn: $isOn) {
+                Text(title)
+            }
+            .labelsHidden()
+            .toggleStyle(.switch)
+            .controlSize(.regular)
         }
         .padding(.horizontal, 14)
         .frame(height: 44)
+    }
+}
+
+private struct LanguageSettingRow: View {
+    @Binding var language: AppLanguage
+
+    var body: some View {
+        HStack(spacing: 10) {
+            SettingIcon(icon: "globe")
+
+            Text("Language")
+                .font(.system(size: 13, weight: .medium))
+
+            Spacer(minLength: 8)
+
+            Picker("Language", selection: $language) {
+                Text("System Default")
+                    .tag(AppLanguage.system)
+                Text(verbatim: "English")
+                    .tag(AppLanguage.english)
+                Text(verbatim: "Français")
+                    .tag(AppLanguage.french)
+                Text(verbatim: "Español")
+                    .tag(AppLanguage.spanish)
+                Text(verbatim: "Deutsch")
+                    .tag(AppLanguage.german)
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+        }
+        .padding(.horizontal, 14)
+        .frame(height: 44)
+    }
+}
+
+private struct SettingIcon: View {
+    let icon: String
+
+    var body: some View {
+        Image(systemName: icon)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(.secondary)
+            .frame(width: 26, height: 26)
+            .background {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color.primary.opacity(0.06))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(
+                        Color.primary.opacity(0.06),
+                        lineWidth: 0.5
+                    )
+            }
     }
 }
 
