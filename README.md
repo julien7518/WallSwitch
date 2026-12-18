@@ -1,5 +1,5 @@
  <p align="center">
-  <img src="docs/icon.png" width="96" alt="WallSwitch icon">
+  <img src="docs/assets/icon.png" width="96" alt="WallSwitch icon">
 </p>
 
 <h1 align="center">WallSwitch</h1>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" width="680" alt="WallSwitch screenshot">
+  <img src="docs/assets/screenshot.png" width="680" alt="WallSwitch screenshot">
 </p>
 
 ## Features
@@ -52,6 +52,8 @@ git clone https://github.com/julien7518/WallSwitch.git
 cd WallSwitch
 open WallSwitch.xcodeproj
 ```
+
+To build the installer DMG locally or customize the window layout and background, see [docs/packaging.md](docs/packaging.md).
 
 ## Contributing
 

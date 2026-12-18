@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Changed
+
+- Redesigned DMG installer with a custom background, Finder icon layout and reusable packaging script.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
