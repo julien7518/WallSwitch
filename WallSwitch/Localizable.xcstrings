@@ -463,6 +463,28 @@
         }
       }
     },
+    "The image couldn't be removed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Bild konnte nicht entfernt werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo eliminar la imagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de supprimer l’image."
+          }
+        }
+      }
+    },
     "The wallpaper couldn't be changed.": {
       "localizations": {
         "de": {

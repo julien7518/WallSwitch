@@ -1,6 +1,7 @@
 import AppKit
 import Observation
 import UniformTypeIdentifiers
+import os
 
 @MainActor
 @Observable
@@ -26,6 +27,11 @@ final class AppModel {
     private var observer: AppearanceObserver?
     private var hasStarted = false
 
+    private static let logger = Logger(
+        subsystem: "com.julien.WallSwitch",
+        category: "AppModel"
+    )
+
     init(
         library: WallpaperLibrary = WallpaperLibrary(),
         light: Slot? = nil,
@@ -35,10 +41,26 @@ final class AppModel {
     ) {
         self.library = library
         self.applier = WallpaperApplier()
-        self.light = light ?? Slot(wallpaper: library.storedWallpaper(for: .light))
-        self.dark = dark ?? Slot(wallpaper: library.storedWallpaper(for: .dark))
+        self.light = light ?? Self.initialSlot(for: .light, library: library)
+        self.dark = dark ?? Self.initialSlot(for: .dark, library: library)
         self.currentMode = currentMode ?? SystemAppearance.current
         self.appliesWallpapers = appliesWallpapers
+    }
+
+    private static func initialSlot(
+        for mode: AppearanceMode,
+        library: WallpaperLibrary
+    ) -> Slot {
+        if let wallpaper = library.storedWallpaper(for: mode) {
+            return Slot(wallpaper: wallpaper)
+        }
+        let unavailable = library.hasWallpaperRecord(for: mode)
+        if unavailable {
+            logger.error(
+                "Stored \(mode.rawValue, privacy: .public) wallpaper is unavailable."
+            )
+        }
+        return Slot(isUnavailable: unavailable)
     }
 
     /// Starts watching the system. Safe to call more than once.
@@ -60,19 +82,51 @@ final class AppModel {
     func reconcile() {
         let mode = SystemAppearance.current
         currentMode = mode
-        guard let wallpaper = slot(for: mode).wallpaper else {
+        validateWallpapers()
+        let current = slot(for: mode)
+        guard let wallpaper = current.wallpaper, !current.isUnavailable else {
             applyIssue = nil
             return
         }
-
-        guard FileManager.default.fileExists(atPath: wallpaper.url.path) else {
-            applyIssue = nil
-            update(mode) { $0.isUnavailable = true }
-            return
-        }
-
-        update(mode) { $0.isUnavailable = false }
         apply(wallpaper, force: false)
+    }
+
+    /// Checks that both configured wallpaper files are still present and
+    /// readable. Keeps the stored configuration untouched so the user can
+    /// pick a replacement for an unavailable slot.
+    func validateWallpapers() {
+        validate(.light)
+        validate(.dark)
+    }
+
+    private func validate(_ mode: AppearanceMode) {
+        let current = slot(for: mode)
+        let isAvailable: Bool
+        if let wallpaper = current.wallpaper {
+            isAvailable = Self.isAvailable(wallpaper.url)
+        } else {
+            isAvailable = !library.hasWallpaperRecord(for: mode)
+        }
+
+        let unavailable = !isAvailable
+        guard current.isUnavailable != unavailable else { return }
+        update(mode) { $0.isUnavailable = unavailable }
+        if unavailable {
+            Self.logger.error(
+                "Stored \(mode.rawValue, privacy: .public) wallpaper is unavailable."
+            )
+        }
+    }
+
+    private nonisolated static func isAvailable(_ url: URL) -> Bool {
+        guard
+            let values = try? url.resourceValues(forKeys: [
+                .isRegularFileKey, .isReadableKey,
+            ])
+        else {
+            return false
+        }
+        return values.isRegularFile == true && values.isReadable != false
     }
 
     func chooseImage(for mode: AppearanceMode) {
@@ -99,7 +153,16 @@ final class AppModel {
     func removeImage(for mode: AppearanceMode) {
         guard !slot(for: mode).isBusy else { return }
 
-        library.removeWallpaper(for: mode)
+        do {
+            try library.removeWallpaper(for: mode)
+        } catch {
+            update(mode) {
+                $0.importError =
+                    (error as? WallpaperLibraryError)?.message
+                    ?? WallpaperLibraryError.removalFailed.message
+            }
+            return
+        }
         applyIssue = nil
         update(mode) {
             $0.wallpaper = nil

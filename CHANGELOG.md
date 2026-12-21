@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-21
+
+### Added
+
+- Native Xcode unit tests covering stored wallpapers, missing files, invalid paths, incomplete configuration and error reporting.
+
+### Changed
+
+- Detects missing or unreadable stored wallpapers at launch, when showing the window, and on appearance changes, showing an “Image unavailable” state while keeping the saved configuration until the user replaces or removes it.
+- Reports wallpaper removal and storage failures with localized messages and logs unexpected appearance, wallpaper and storage errors.
+
+### Fixed
+
+- Login launches now start appearance observation and wallpaper reconciliation while the window remains hidden.
+- The remove button stays available for wallpapers whose stored file is missing.
+
 ## [0.2.1] - 2026-12-18
 
 ### Changed

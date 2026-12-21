@@ -45,18 +45,21 @@ jobs:
         run: sudo xcode-select -s /Applications/Xcode_27.3.app
 
       - name: Verify Xcode project version
+        id: version
         env:
           VERSION: ${{ steps.tag.outputs.version }}
         run: |
           set -euo pipefail
-          PROJECT_VERSION="$(
+          SETTINGS="$(
             xcodebuild \
               -project WallSwitch.xcodeproj \
               -scheme WallSwitch \
               -configuration Release \
               -destination "generic/platform=macOS" \
-              -showBuildSettings \
-              | sed -n 's/^[[:space:]]*MARKETING_VERSION = //p' \
+              -showBuildSettings
+          )"
+          PROJECT_VERSION="$(
+            sed -n 's/^[[:space:]]*MARKETING_VERSION = //p' <<<"$SETTINGS" \
               | head -n 1
           )"
           if [[ -z "$PROJECT_VERSION" ]]; then
@@ -68,7 +71,17 @@ jobs:
             echo "Update the WallSwitch target version in Xcode to $VERSION before tagging." >&2
             exit 1
           fi
-          echo "Xcode project version $PROJECT_VERSION matches tag v$VERSION."
+
+          BUILD_NUMBER="$(
+            sed -n 's/^[[:space:]]*CURRENT_PROJECT_VERSION = //p' <<<"$SETTINGS" \
+              | head -n 1
+          )"
+          if [[ ! "$BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Invalid CURRENT_PROJECT_VERSION in WallSwitch.xcodeproj: '${BUILD_NUMBER}'." >&2
+            exit 1
+          fi
+          echo "build=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "Xcode project version $PROJECT_VERSION ($BUILD_NUMBER) matches tag v$VERSION."
 
       - name: Build
         run: |
@@ -83,6 +96,29 @@ jobs:
             ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Verify built app version
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+          BUILD_NUMBER: ${{ steps.version.outputs.build }}
+        run: |
+          set -euo pipefail
+          PLIST="build/Build/Products/Release/WallSwitch.app/Contents/Info.plist"
+          if [[ ! -f "$PLIST" ]]; then
+            echo "Missing built Info.plist: $PLIST" >&2
+            exit 1
+          fi
+          BUILT_VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST")"
+          BUILT_BUILD="$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$PLIST")"
+          if [[ "$BUILT_VERSION" != "$VERSION" ]]; then
+            echo "Built CFBundleShortVersionString is $BUILT_VERSION, expected $VERSION." >&2
+            exit 1
+          fi
+          if [[ "$BUILT_BUILD" != "$BUILD_NUMBER" ]]; then
+            echo "Built CFBundleVersion is $BUILT_BUILD, expected $BUILD_NUMBER." >&2
+            exit 1
+          fi
+          echo "Built app version $BUILT_VERSION ($BUILT_BUILD) matches the tag and project settings."
 
       - name: Create and validate DMG
         env:

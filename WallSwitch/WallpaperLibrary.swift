@@ -1,5 +1,6 @@
 import Foundation
 import ImageIO
+import os
 import UniformTypeIdentifiers
 
 enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
@@ -38,10 +39,11 @@ nonisolated struct StoredWallpaper: Equatable, Sendable {
     let displayName: String
 }
 
-nonisolated enum WallpaperLibraryError: Error {
+nonisolated enum WallpaperLibraryError: Error, Equatable {
     case notReadable
     case unsupportedImage
     case storageUnavailable
+    case removalFailed
 
     var message: LocalizedStringResource {
         switch self {
@@ -51,6 +53,8 @@ nonisolated enum WallpaperLibraryError: Error {
             "This image format isn't supported."
         case .storageUnavailable:
             "The image couldn't be saved."
+        case .removalFailed:
+            "The image couldn't be removed."
         }
     }
 }
@@ -63,33 +67,59 @@ nonisolated enum WallpaperLibraryError: Error {
 /// original file name for display.
 nonisolated struct WallpaperLibrary: Sendable {
     let directory: URL
+    // UserDefaults is documented as thread-safe but is not marked Sendable.
+    nonisolated(unsafe) private let defaults: UserDefaults
+
+    private static let logger = Logger(
+        subsystem: "com.julien.WallSwitch",
+        category: "WallpaperLibrary"
+    )
 
     init() {
-        let support =
-            (try? FileManager.default.url(
+        let support: URL
+        do {
+            support = try FileManager.default.url(
                 for: .applicationSupportDirectory,
                 in: .userDomainMask,
                 appropriateFor: nil,
                 create: true
-            )) ?? FileManager.default.temporaryDirectory
+            )
+        } catch {
+            Self.logger.error(
+                "Application Support is unavailable: \(error.localizedDescription, privacy: .public)"
+            )
+            support = FileManager.default.temporaryDirectory
+        }
         directory = support.appendingPathComponent(
             "Wallpapers",
             isDirectory: true
         )
+        defaults = .standard
     }
 
-    init(directory: URL) {
+    init(directory: URL, defaults: UserDefaults = .standard) {
         self.directory = directory
+        self.defaults = defaults
     }
 
     nonisolated func storedWallpaper(for mode: AppearanceMode)
         -> StoredWallpaper?
     {
         guard let url = storedFile(for: mode) else { return nil }
+        let storedName = defaults.string(forKey: mode.displayNameKey)
         let name =
-            UserDefaults.standard.string(forKey: mode.displayNameKey)
+            storedName.flatMap { $0.isEmpty ? nil : $0 }
             ?? url.lastPathComponent
         return StoredWallpaper(url: url, displayName: name)
+    }
+
+    /// Whether a display name was saved for this slot. Together with a missing
+    /// stored file, this identifies an incomplete or broken configuration.
+    nonisolated func hasWallpaperRecord(for mode: AppearanceMode) -> Bool {
+        guard let name = defaults.string(forKey: mode.displayNameKey) else {
+            return false
+        }
+        return !name.isEmpty
     }
 
     nonisolated func importImage(from source: URL, for mode: AppearanceMode)
@@ -117,6 +147,9 @@ nonisolated struct WallpaperLibrary: Sendable {
                 withIntermediateDirectories: true
             )
         } catch {
+            Self.logger.error(
+                "Failed to create the wallpapers directory: \(error.localizedDescription, privacy: .public)"
+            )
             throw WallpaperLibraryError.storageUnavailable
         }
 
@@ -136,8 +169,17 @@ nonisolated struct WallpaperLibrary: Sendable {
             } else {
                 try fileManager.moveItem(at: temporary, to: destination)
             }
+            // The copied file may carry the source's older modification date;
+            // keep the newest copy as the one discovered by `storedFile`.
+            try? fileManager.setAttributes(
+                [.modificationDate: Date()],
+                ofItemAtPath: destination.path
+            )
         } catch {
             try? fileManager.removeItem(at: temporary)
+            Self.logger.error(
+                "Failed to save the \(mode.rawValue, privacy: .public) wallpaper: \(error.localizedDescription, privacy: .public)"
+            )
             throw WallpaperLibraryError.storageUnavailable
         }
 
@@ -150,11 +192,17 @@ nonisolated struct WallpaperLibrary: Sendable {
             where file.lastPathComponent.hasPrefix(mode.filePrefix + ".")
                 && file.lastPathComponent != fileName
             {
-                try? fileManager.removeItem(at: file)
+                do {
+                    try fileManager.removeItem(at: file)
+                } catch {
+                    Self.logger.error(
+                        "Failed to remove an outdated wallpaper copy: \(error.localizedDescription, privacy: .public)"
+                    )
+                }
             }
         }
 
-        UserDefaults.standard.set(
+        defaults.set(
             source.lastPathComponent,
             forKey: mode.displayNameKey
         )
@@ -164,35 +212,71 @@ nonisolated struct WallpaperLibrary: Sendable {
         )
     }
 
-    nonisolated func removeWallpaper(for mode: AppearanceMode) {
+    nonisolated func removeWallpaper(for mode: AppearanceMode) throws {
         let fileManager = FileManager.default
-        if let files = try? fileManager.contentsOfDirectory(
-            at: directory,
-            includingPropertiesForKeys: nil
-        ) {
+        if fileManager.fileExists(atPath: directory.path) {
+            let files: [URL]
+            do {
+                files = try fileManager.contentsOfDirectory(
+                    at: directory,
+                    includingPropertiesForKeys: nil
+                )
+            } catch {
+                Self.logger.error(
+                    "Failed to list the wallpapers directory: \(error.localizedDescription, privacy: .public)"
+                )
+                throw WallpaperLibraryError.removalFailed
+            }
+
+            let prefix = mode.filePrefix + "."
             for file in files
-            where file.lastPathComponent.hasPrefix(mode.filePrefix + ".") {
-                try? fileManager.removeItem(at: file)
+            where file.lastPathComponent.hasPrefix(prefix) {
+                do {
+                    try fileManager.removeItem(at: file)
+                } catch {
+                    Self.logger.error(
+                        "Failed to remove the \(mode.rawValue, privacy: .public) wallpaper: \(error.localizedDescription, privacy: .public)"
+                    )
+                    throw WallpaperLibraryError.removalFailed
+                }
             }
         }
-        UserDefaults.standard.removeObject(forKey: mode.displayNameKey)
+        defaults.removeObject(forKey: mode.displayNameKey)
     }
 
     private nonisolated func storedFile(for mode: AppearanceMode) -> URL? {
-        guard
-            let files = try? FileManager.default.contentsOfDirectory(
+        let fileManager = FileManager.default
+        guard fileManager.fileExists(atPath: directory.path) else {
+            return nil
+        }
+
+        let files: [URL]
+        do {
+            files = try fileManager.contentsOfDirectory(
                 at: directory,
-                includingPropertiesForKeys: [.contentModificationDateKey],
+                includingPropertiesForKeys: [
+                    .contentModificationDateKey, .isRegularFileKey,
+                ],
                 options: [.skipsHiddenFiles]
             )
-        else {
+        } catch {
+            Self.logger.error(
+                "Failed to list the wallpapers directory: \(error.localizedDescription, privacy: .public)"
+            )
             return nil
         }
 
         let prefix = mode.filePrefix + "."
         return
             files
-            .filter { $0.lastPathComponent.hasPrefix(prefix) }
+            .filter { file in
+                guard file.lastPathComponent.hasPrefix(prefix) else {
+                    return false
+                }
+                return
+                    (try? file.resourceValues(forKeys: [.isRegularFileKey])
+                        .isRegularFile) == true
+            }
             .max { lhs, rhs in
                 modificationDate(of: lhs) < modificationDate(of: rhs)
             }

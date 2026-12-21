@@ -23,6 +23,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if Self.isRunningTests { return }
+        #endif
         let preferences = Preferences()
         preferences.onPresenceChange = { [weak self] in
             self?.applyPresence()
@@ -34,6 +37,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if Self.isRunningTests { return }
+        #endif
+        // Start observing even when a login launch keeps the window hidden.
+        model.start()
+
         // The launch Apple Event is available once launching has finished.
         if Self.shouldShowWindowOnLaunch() {
             showMainWindow()
@@ -59,6 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showMainWindow() {
         guard let preferences else { return }
+        model.validateWallpapers()
         preferences.refreshLoginItemStatus()
         let window = self.window ?? makeMainWindow(preferences: preferences)
         self.window = window
@@ -286,6 +296,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         NSApp.mainMenu = mainMenu
     }
+
+    #if DEBUG
+    private static var isRunningTests: Bool {
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            || NSClassFromString("XCTestCase") != nil
+    }
+    #endif
 
     // MARK: - Localization
 
