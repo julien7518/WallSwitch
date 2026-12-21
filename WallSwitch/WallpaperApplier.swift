@@ -1,7 +1,13 @@
 import AppKit
+import os
 
 @MainActor
 enum SystemAppearance {
+    private static let logger = Logger(
+        subsystem: "com.julien.WallSwitch",
+        category: "Appearance"
+    )
+
     /// The system-wide appearance, driven by the user's Light/Dark/Auto setting.
     static var current: AppearanceMode {
         let style = UserDefaults.standard.string(forKey: "AppleInterfaceStyle")
@@ -17,16 +23,34 @@ enum SystemAppearance {
         let source = """
             tell application "System Events" to tell appearance preferences to set dark mode to \(darkMode)
             """
-        guard let script = NSAppleScript(source: source) else { return false }
+        guard let script = NSAppleScript(source: source) else {
+            Self.logger.error("Could not create the appearance script.")
+            return false
+        }
         var error: NSDictionary?
         script.executeAndReturnError(&error)
-        return error == nil
+        if let error {
+            let number = error[NSAppleScript.errorNumber] as? Int ?? 0
+            let message =
+                error[NSAppleScript.errorMessage] as? String
+                ?? "Unknown error"
+            Self.logger.error(
+                "Failed to switch appearance (\(number, privacy: .public)): \(message, privacy: .public)"
+            )
+            return false
+        }
+        return true
     }
 }
 
 @MainActor
 struct WallpaperApplier {
     private let workspace = NSWorkspace.shared
+
+    private static let logger = Logger(
+        subsystem: "com.julien.WallSwitch",
+        category: "Wallpaper"
+    )
 
     /// Applies `url` to every connected display. Screens that already show the
     /// image are left untouched unless `force` is true.
@@ -37,6 +61,11 @@ struct WallpaperApplier {
         screens: [NSScreen] = NSScreen.screens
     ) -> Bool {
         let target = url.resolvingSymlinksInPath().standardizedFileURL
+        guard FileManager.default.fileExists(atPath: target.path) else {
+            Self.logger.error("Wallpaper file is missing.")
+            return false
+        }
+
         var succeeded = true
 
         for screen in screens {
@@ -63,6 +92,9 @@ struct WallpaperApplier {
                     options: options
                 )
             } catch {
+                Self.logger.error(
+                    "Failed to set the wallpaper: \(error.localizedDescription, privacy: .public)"
+                )
                 succeeded = false
             }
         }

@@ -65,7 +65,7 @@ Coordinates are in Finder points from the top-left of the window content. If you
 
 ## Release workflow
 
-`.github/workflows/release.yml` keeps its existing `v*.*.*` tag trigger, Xcode selection, universal Release build and GitHub Release publication. Before building, it checks that `MARKETING_VERSION` in the Xcode project matches the tag version (`vX.Y.Z` without the `v`); the build uses that project value directly, so a mismatch fails the workflow before any release is published. The `Create and validate DMG` step simply runs:
+`.github/workflows/release.yml` keeps its existing `v*.*.*` tag trigger, Xcode selection, universal Release build and GitHub Release publication. Before building, it checks that `MARKETING_VERSION` in the Xcode project matches the tag version (`vX.Y.Z` without the `v`) and that `CURRENT_PROJECT_VERSION` is a positive integer. After building, it verifies that the app's `CFBundleShortVersionString` and `CFBundleVersion` match those project values; the build uses the project values directly, so any mismatch fails the workflow before a release is published. The `Create and validate DMG` step simply runs:
 
 ```bash
 scripts/create-dmg.sh \

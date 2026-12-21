@@ -256,6 +256,13 @@ private struct WallpaperCard: View {
                     Label(error, systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
                         .help(error)
+                } else if slot.isUnavailable {
+                    Label(
+                        "Image unavailable",
+                        systemImage: "exclamationmark.triangle.fill"
+                    )
+                    .foregroundStyle(.orange)
+                    .help("Image unavailable")
                 } else if let wallpaper = slot.wallpaper {
                     Text(wallpaper.displayName)
                         .foregroundStyle(.secondary)
@@ -287,7 +294,7 @@ private struct WallpaperCard: View {
                     ProgressView()
                         .controlSize(.small)
                         .frame(width: 30, height: 30)
-                } else if slot.wallpaper != nil {
+                } else if slot.wallpaper != nil || slot.isUnavailable {
                     RemoveButton(
                         label: "Remove image for \(mode.title)",
                         action: remove
