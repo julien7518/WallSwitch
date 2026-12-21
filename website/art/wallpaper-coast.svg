@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8F1E7"/>
+      <stop offset=".34" stop-color="#F4DFCB"/>
+      <stop offset=".62" stop-color="#E7C9C2"/>
+      <stop offset=".82" stop-color="#C9BFD1"/>
+      <stop offset="1" stop-color="#A7B9CB"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="1660" cy="590" r="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF9EA" stop-opacity=".95"/>
+      <stop offset=".22" stop-color="#FFE3B4" stop-opacity=".55"/>
+      <stop offset=".58" stop-color="#FFD4B8" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#FFD4B8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="660" x2="0" y2="1500">
+      <stop offset="0" stop-color="#9CB4C0"/>
+      <stop offset=".22" stop-color="#5F8A9B"/>
+      <stop offset=".58" stop-color="#3A6479"/>
+      <stop offset="1" stop-color="#1D3A50"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7BE" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#FFE7BE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22394A"/>
+      <stop offset="1" stop-color="#0F2130"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".05"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="2400" height="1500" fill="url(#sky)"/>
+  <rect width="2400" height="1500" fill="url(#sunGlow)"/>
+
+  <g filter="url(#soft)" opacity=".55">
+    <ellipse cx="600" cy="340" rx="520" ry="42" fill="#FFF8EF"/>
+    <ellipse cx="1120" cy="470" rx="400" ry="30" fill="#F8DDD0"/>
+    <ellipse cx="2080" cy="280" rx="460" ry="36" fill="#FFF4E8"/>
+  </g>
+
+  <circle cx="1660" cy="570" r="94" fill="#FFF7E7" opacity=".94"/>
+
+  <rect y="690" width="2400" height="810" fill="url(#sea)"/>
+  <path d="M1450 690 C 1550 870 1570 1120 1600 1500 L 1740 1500 C 1720 1120 1730 870 1800 690 Z" fill="url(#reflection)" opacity=".65"/>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 758 C 300 744 560 772 840 756 C 1120 740 1360 768 1660 754 C 1940 742 2180 766 2400 752" stroke="#D6E1E3" stroke-opacity=".36" stroke-width="3"/>
+    <path d="M0 860 C 280 842 620 878 940 858 C 1240 840 1460 872 1780 856 C 2040 844 2240 864 2400 852" stroke="#C9DAE0" stroke-opacity=".22" stroke-width="3"/>
+    <path d="M0 1000 C 340 976 640 1018 1020 994 C 1350 974 1640 1010 1960 992 C 2160 982 2290 996 2400 986" stroke="#B7D0DB" stroke-opacity=".16" stroke-width="4"/>
+    <path d="M0 1180 C 360 1150 720 1198 1100 1172 C 1460 1148 1800 1190 2400 1158" stroke="#A8C6D4" stroke-opacity=".11" stroke-width="5"/>
+  </g>
+
+  <path d="M0 1118 C 220 1082 420 1060 640 1086 C 860 1112 1020 1170 1210 1238 C 1350 1288 1440 1356 1490 1500 L0 1500 Z" fill="url(#cliff)"/>
+  <path d="M0 1118 C 220 1082 420 1060 640 1086 C 860 1112 1020 1170 1210 1238 C 1350 1288 1440 1356 1490 1500" fill="none" stroke="#7E9BAD" stroke-opacity=".28" stroke-width="3"/>
+
+  <path d="M1980 720 C 2080 692 2200 700 2290 742 C 2350 770 2380 816 2400 862 L2400 930 C 2260 898 2110 862 1980 808 Z" fill="#2A4457" opacity=".88"/>
+
+  <rect width="2400" height="1500" filter="url(#grain)" opacity=".6"/>
+</svg>

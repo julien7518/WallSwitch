@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04060D"/>
+      <stop offset=".45" stop-color="#080E1F"/>
+      <stop offset=".72" stop-color="#0E1730"/>
+      <stop offset="1" stop-color="#17213F"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="600" cy="320" r="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6ECFF" stop-opacity=".55"/>
+      <stop offset=".25" stop-color="#9BA9F2" stop-opacity=".22"/>
+      <stop offset=".62" stop-color="#6A79D8" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#6A79D8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auroraGlow" cx="1780" cy="520" r="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5D6FD1" stop-opacity=".26"/>
+      <stop offset=".55" stop-color="#3D6A9A" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#3D6A9A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="auroraA" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#7C8CF0" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#6A7BE2" stop-opacity=".55"/>
+      <stop offset=".62" stop-color="#4D68C9" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#4D68C9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="auroraB" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#4F93A8" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#4F93A8" stop-opacity=".28"/>
+      <stop offset=".78" stop-color="#6D6FD1" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#6D6FD1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ridgeBack" x1="0" y1="900" x2="0" y2="1500">
+      <stop offset="0" stop-color="#18223F"/>
+      <stop offset="1" stop-color="#0D1427"/>
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="1080" x2="0" y2="1500">
+      <stop offset="0" stop-color="#111A31"/>
+      <stop offset="1" stop-color="#090E1C"/>
+    </linearGradient>
+    <linearGradient id="ridgeFront" x1="0" y1="1240" x2="0" y2="1500">
+      <stop offset="0" stop-color="#090D19"/>
+      <stop offset="1" stop-color="#04060C"/>
+    </linearGradient>
+    <filter id="auroraBlur" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="58"/>
+    </filter>
+    <filter id="glowBlur" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".05"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="2400" height="1500" fill="url(#night)"/>
+  <rect width="2400" height="1500" fill="url(#moonGlow)"/>
+  <rect width="2400" height="1500" fill="url(#auroraGlow)"/>
+
+  <path d="M-220 300 C 320 90 660 520 1120 300 C 1540 100 1840 340 2620 120" fill="none" stroke="url(#auroraA)" stroke-width="240" filter="url(#auroraBlur)" opacity=".8"/>
+  <path d="M-160 760 C 380 470 880 820 1360 560 C 1780 336 2120 520 2580 360" fill="none" stroke="url(#auroraB)" stroke-width="170" filter="url(#auroraBlur)" opacity=".62"/>
+
+  <g fill="#F4F1E8">
+    <circle cx="380" cy="220" r="2.2" opacity=".65"/>
+    <circle cx="910" cy="160" r="1.8" opacity=".5"/>
+    <circle cx="1240" cy="300" r="2.6" opacity=".62"/>
+    <circle cx="1540" cy="180" r="1.6" opacity=".45"/>
+    <circle cx="1980" cy="260" r="2" opacity=".5"/>
+    <circle cx="2190" cy="130" r="1.5" opacity=".38"/>
+    <circle cx="1080" cy="470" r="1.4" opacity=".3"/>
+    <circle cx="420" cy="520" r="1.6" opacity=".28"/>
+    <circle cx="1820" cy="430" r="1.7" opacity=".32"/>
+    <circle cx="2320" cy="420" r="2.1" opacity=".42"/>
+  </g>
+
+  <circle cx="600" cy="320" r="96" fill="#DCE5FF" opacity=".18" filter="url(#glowBlur)"/>
+  <circle cx="600" cy="320" r="54" fill="#F2EFE5"/>
+  <circle cx="618" cy="304" r="48" fill="#0A1020" opacity=".12"/>
+
+  <path d="M0 1090 C 260 1030 480 986 760 1008 C 1100 1034 1320 1100 1600 1042 C 1900 980 2180 970 2400 1012 L2400 1500 L0 1500 Z" fill="url(#ridgeBack)"/>
+  <path d="M0 1090 C 260 1030 480 986 760 1008 C 1100 1034 1320 1100 1600 1042 C 1900 980 2180 970 2400 1012" fill="none" stroke="#8090DF" stroke-opacity=".3" stroke-width="3"/>
+
+  <path d="M0 1230 C 300 1170 560 1140 860 1172 C 1170 1206 1420 1260 1700 1190 C 1960 1124 2200 1140 2400 1184 L2400 1500 L0 1500 Z" fill="url(#ridgeMid)"/>
+  <path d="M0 1230 C 300 1170 560 1140 860 1172 C 1170 1206 1420 1260 1700 1190 C 1960 1124 2200 1140 2400 1184" fill="none" stroke="#6677C6" stroke-opacity=".22" stroke-width="2.5"/>
+
+  <path d="M0 1372 C 360 1320 680 1336 1010 1380 C 1360 1426 1720 1392 2040 1338 C 2180 1314 2300 1320 2400 1338 L2400 1500 L0 1500 Z" fill="url(#ridgeFront)"/>
+
+  <rect width="2400" height="1500" filter="url(#grain)" opacity=".7"/>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500">
+  <defs>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF2EC"/>
+      <stop offset=".34" stop-color="#DCE7DF"/>
+      <stop offset=".68" stop-color="#B8CEC4"/>
+      <stop offset="1" stop-color="#8EABA2"/>
+    </linearGradient>
+    <radialGradient id="light" cx="1200" cy="280" r="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF4" stop-opacity=".85"/>
+      <stop offset=".45" stop-color="#F6F4E4" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#F6F4E4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="780" x2="0" y2="1500">
+      <stop offset="0" stop-color="#9CB6AC"/>
+      <stop offset="1" stop-color="#7B9A90"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="920" x2="0" y2="1500">
+      <stop offset="0" stop-color="#65877D"/>
+      <stop offset="1" stop-color="#43655E"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="1080" x2="0" y2="1500">
+      <stop offset="0" stop-color="#34554F"/>
+      <stop offset="1" stop-color="#19332F"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="1260" x2="0" y2="1500">
+      <stop offset="0" stop-color="#142B28"/>
+      <stop offset="1" stop-color="#0A1A18"/>
+    </linearGradient>
+    <filter id="fog" x="-20%" y="-100%" width="140%" height="300%">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".055"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="2400" height="1500" fill="url(#mist)"/>
+  <rect width="2400" height="1500" fill="url(#light)"/>
+
+  <g filter="url(#fog)" opacity=".6">
+    <ellipse cx="760" cy="700" rx="760" ry="52" fill="#F7F8EF"/>
+    <ellipse cx="1760" cy="860" rx="820" ry="58" fill="#EDF2E9"/>
+    <ellipse cx="1020" cy="1040" rx="660" ry="46" fill="#E5EEE6"/>
+  </g>
+
+  <path d="M0 860 C 260 800 420 690 640 720 C 840 748 980 838 1220 800 C 1480 758 1680 650 1920 690 C 2120 724 2260 808 2400 782 L2400 1500 L0 1500 Z" fill="url(#far)" opacity=".78"/>
+  <path d="M0 860 C 260 800 420 690 640 720 C 840 748 980 838 1220 800 C 1480 758 1680 650 1920 690 C 2120 724 2260 808 2400 782" fill="none" stroke="#E9F1E9" stroke-opacity=".42" stroke-width="3"/>
+
+  <ellipse cx="1280" cy="940" rx="1180" ry="60" fill="#EFF4EC" opacity=".46" filter="url(#fog)"/>
+
+  <path d="M0 1010 C 280 940 520 930 780 986 C 1020 1038 1220 1008 1460 946 C 1700 884 1980 900 2220 962 C 2300 982 2360 992 2400 998 L2400 1500 L0 1500 Z" fill="url(#mid)"/>
+  <path d="M0 1010 C 280 940 520 930 780 986 C 1020 1038 1220 1008 1460 946 C 1700 884 1980 900 2220 962 C 2300 982 2360 992 2400 998" fill="none" stroke="#CFE0D6" stroke-opacity=".26" stroke-width="3"/>
+
+  <g fill="#2F514B">
+    <path d="M310 1010 L362 884 L414 1010 Z" opacity=".72"/>
+    <path d="M402 1002 L464 852 L526 1002 Z" opacity=".8"/>
+    <path d="M496 1008 L548 894 L600 1008 Z" opacity=".68"/>
+    <path d="M1930 974 L1990 838 L2050 974 Z" opacity=".7"/>
+    <path d="M2028 986 L2094 822 L2160 986 Z" opacity=".8"/>
+    <path d="M2140 992 L2192 880 L2244 992 Z" opacity=".68"/>
+  </g>
+
+  <path d="M0 1210 C 300 1150 560 1136 860 1180 C 1140 1220 1380 1250 1700 1200 C 1960 1160 2210 1184 2400 1226 L2400 1500 L0 1500 Z" fill="url(#near)"/>
+  <path d="M0 1210 C 300 1150 560 1136 860 1180 C 1140 1220 1380 1250 1700 1200 C 1960 1160 2210 1184 2400 1226" fill="none" stroke="#7CA096" stroke-opacity=".22" stroke-width="3"/>
+
+  <ellipse cx="900" cy="1280" rx="1000" ry="52" fill="#DDE9E1" opacity=".3" filter="url(#fog)"/>
+
+  <path d="M0 1352 C 360 1306 680 1320 1010 1356 C 1380 1396 1740 1372 2060 1330 C 2200 1312 2310 1318 2400 1334 L2400 1500 L0 1500 Z" fill="url(#front)"/>
+  <path d="M0 1352 C 360 1306 680 1320 1010 1356 C 1380 1396 1740 1372 2060 1330 C 2200 1312 2310 1318 2400 1334" fill="none" stroke="#486C63" stroke-opacity=".28" stroke-width="2.5"/>
+
+  <rect width="2400" height="1500" filter="url(#grain)" opacity=".6"/>
+</svg>

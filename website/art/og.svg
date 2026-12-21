@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="warm" cx="1040" cy="40" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9B872" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#E9B872" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#E9B872" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" cx="120" cy="620" r="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6E7BE8" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#6E7BE8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0C10"/>
+  <rect width="1200" height="630" fill="url(#warm)"/>
+  <rect width="1200" height="630" fill="url(#cool)"/>
+  <image href="icon.png" x="96" y="92" width="132" height="132"/>
+  <text x="96" y="348" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="78" font-weight="600" letter-spacing="-2.5" fill="#F4F1EA">WallSwitch</text>
+  <text x="100" y="404" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="31" font-weight="400" letter-spacing="-.4" fill="#B9B5AC">Your wallpaper. Always in sync.</text>
+  <text x="100" y="492" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="1.4" fill="#8E8A82">A NATIVE MACOS UTILITY FOR LIGHT &amp; DARK MODE</text>
+  <circle cx="1030" cy="315" r="170" fill="#F2EADF" opacity=".04"/>
+  <circle cx="1030" cy="315" r="120" fill="none" stroke="#F4F1EA" stroke-opacity=".12" stroke-width="1"/>
+</svg>

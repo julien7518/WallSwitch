@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WallSwitch — Your wallpaper. Always in sync.</title>
+        <meta
+            name="description"
+            content="WallSwitch is a lightweight, native macOS app that automatically switches your desktop wallpaper between Light and Dark Mode."
+        />
+        <meta name="author" content="WallSwitch contributors" />
+        <meta name="theme-color" content="#0b0c10" />
+        <link rel="canonical" href="https://julien7518.github.io/WallSwitch/" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="WallSwitch" />
+        <meta
+            property="og:title"
+            content="WallSwitch — Your wallpaper. Always in sync."
+        />
+        <meta
+            property="og:description"
+            content="A lightweight, native macOS utility that switches your wallpaper automatically with Light and Dark Mode."
+        />
+        <meta
+            property="og:url"
+            content="https://julien7518.github.io/WallSwitch/"
+        />
+        <meta
+            property="og:image"
+            content="https://julien7518.github.io/WallSwitch/og.jpg"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="The WallSwitch icon, name and tagline on a dark background"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="WallSwitch — Your wallpaper. Always in sync."
+        />
+        <meta
+            name="twitter:description"
+            content="A lightweight, native macOS utility that switches your wallpaper automatically with Light and Dark Mode."
+        />
+        <meta
+            name="twitter:image"
+            content="https://julien7518.github.io/WallSwitch/og.jpg"
+        />
+
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link
+            rel="preload"
+            as="image"
+            href="/wallpapers/light.webp"
+            type="image/webp"
+            fetchpriority="low"
+        />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "WallSwitch",
+                "operatingSystem": "macOS 14.0 or later",
+                "applicationCategory": "UtilitiesApplication",
+                "description": "A lightweight, native macOS utility that automatically switches desktop wallpapers between Light and Dark Mode.",
+                "url": "https://julien7518.github.io/WallSwitch/",
+                "downloadUrl": "https://github.com/julien7518/WallSwitch/releases/latest",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "image": "https://julien7518.github.io/WallSwitch/og.jpg",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                }
+            }
+        </script>
+
+        <script type="module" src="/src/main.ts"></script>
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <div class="shell site-header__inner">
+                <a class="brand" href="#top" aria-label="WallSwitch home">
+                    <img
+                        src="/icon.png"
+                        width="26"
+                        height="26"
+                        alt=""
+                        class="brand__icon"
+                    />
+                    <span>WallSwitch</span>
+                </a>
+                <nav class="site-nav" aria-label="Primary">
+                    <a class="site-nav__link" href="#demo">Demo</a>
+                    <a class="site-nav__link" href="#features">Features</a>
+                    <a class="site-nav__link" href="#download">Download</a>
+                    <a
+                        class="site-nav__github"
+                        href="https://github.com/julien7518/WallSwitch"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WallSwitch on GitHub"
+                    >
+                        <svg
+                            class="icon icon--fill"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"
+                            />
+                        </svg>
+                        <span class="site-nav__github-label">GitHub</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="hero" id="top">
+                <div class="shell hero__inner">
+                    <div class="hero__copy">
+                        <p class="eyebrow hero__eyebrow">
+                            <img
+                                src="/icon.png"
+                                width="24"
+                                height="24"
+                                alt=""
+                                class="hero__eyebrow-icon"
+                            />
+                            <span>Native macOS utility</span>
+                        </p>
+                        <h1 class="hero__title">WallSwitch</h1>
+                        <p class="hero__tagline">
+                            Your wallpaper. Always in sync.
+                        </p>
+                        <p class="hero__lede">
+                            WallSwitch changes your Mac's desktop wallpaper
+                            automatically when you switch between Light and Dark
+                            Mode.
+                        </p>
+                    </div>
+                    <div class="hero__aside">
+                        <div class="hero__actions">
+                            <a
+                                class="button button--primary"
+                                href="https://github.com/julien7518/WallSwitch/releases/latest"
+                                data-download
+                            >
+                                <svg
+                                    class="icon"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 3v12" />
+                                    <path d="m7 10 5 5 5-5" />
+                                    <path d="M5 20h14" />
+                                </svg>
+                                Download for macOS
+                            </a>
+                            <a
+                                class="button button--ghost"
+                                href="https://github.com/julien7518/WallSwitch"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <svg
+                                    class="icon icon--fill"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"
+                                    />
+                                </svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                        <p class="hero__meta">
+                            Free &amp; open source
+                            <span aria-hidden="true">·</span> macOS 14+
+                            <span aria-hidden="true">·</span> Universal
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="demo-section" id="demo">
+                <div class="shell">
+                    <div class="section-heading demo-section__heading">
+                        <p class="eyebrow">Interactive demo</p>
+                    </div>
+
+                    <p class="demo-tip">
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"
+                            />
+                            <path
+                                d="m12 8 1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3L12 8Z"
+                            />
+                        </svg>
+                        <span>
+                            <strong>Try it:</strong> click a wallpaper preview
+                            to switch, open the WallSwitch menu in the menu bar,
+                            pick a new image, or flip the settings.
+                        </span>
+                    </p>
+
+                    <p class="sr-only" id="demo-desc">
+                        Interactive simulation of a Mac desktop and the
+                        WallSwitch app. Use the wallpaper previews, the
+                        WallSwitch menu, the image chooser and the app settings
+                        to explore it. The simulation does not change your real
+                        wallpaper.
+                    </p>
+                    <p class="sr-only" aria-live="polite" data-demo-status>
+                        Light Mode active
+                    </p>
+
+                    <figure class="demo-figure">
+                        <div
+                            class="demo-screen"
+                            data-demo
+                            data-mode="light"
+                            data-window-hidden="false"
+                            data-quit="false"
+                            role="group"
+                            aria-label="Interactive WallSwitch desktop simulation"
+                            aria-describedby="demo-desc"
+                        >
+                            <div class="desktop-wallpapers">
+                                <div
+                                    class="desktop-wallpaper desktop-wallpaper--light"
+                                    data-desktop-layer="light"
+                                    data-empty="false"
+                                >
+                                    <img
+                                        src="/wallpapers/light.webp"
+                                        class="is-loaded"
+                                        data-desktop-wallpaper="light"
+                                        alt=""
+                                        width="2400"
+                                        height="1500"
+                                        decoding="async"
+                                    />
+                                </div>
+                                <div
+                                    class="desktop-wallpaper desktop-wallpaper--dark"
+                                    data-desktop-layer="dark"
+                                    data-empty="false"
+                                >
+                                    <img
+                                        data-desktop-wallpaper="dark"
+                                        alt=""
+                                        width="2400"
+                                        height="1500"
+                                        decoding="async"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="menubar">
+                                <div class="menubar__left">
+                                    <span
+                                        class="menubar__apple"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="icon icon--fill"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <span class="menubar__app">WallSwitch</span>
+                                    <span
+                                        class="menubar__menu"
+                                        data-i18n="window"
+                                        >Window</span
+                                    >
+                                </div>
+                                <div class="menubar__right">
+                                    <button
+                                        type="button"
+                                        class="menubar__status"
+                                        data-menubar-toggle
+                                        aria-haspopup="menu"
+                                        aria-controls="status-menu"
+                                        aria-expanded="false"
+                                        aria-label="WallSwitch"
+                                        title="WallSwitch"
+                                    >
+                                        <svg
+                                            class="icon"
+                                            viewBox="0 0 24 24"
+                                            aria-hidden="true"
+                                        >
+                                            <circle cx="12" cy="12" r="8" />
+                                            <path
+                                                d="M12 4a8 8 0 0 1 0 16Z"
+                                                fill="currentColor"
+                                                stroke="none"
+                                            />
+                                        </svg>
+                                        <span
+                                            class="menubar__hint"
+                                            aria-hidden="true"
+                                        >
+                                            Click to switch
+                                            <svg
+                                                width="12"
+                                                height="12"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.4"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            >
+                                                <path d="M12 20V5" />
+                                                <path d="m6 11 6-6 6 6" />
+                                            </svg>
+                                        </span>
+                                    </button>
+                                    <span
+                                        class="menubar__icon menubar__icon--optional"
+                                        aria-hidden="true"
+                                    >
+                                        <svg class="icon" viewBox="0 0 24 24">
+                                            <path
+                                                d="M2.5 8.5a15 15 0 0 1 19 0"
+                                            />
+                                            <path
+                                                d="M5.5 12a10.5 10.5 0 0 1 13 0"
+                                            />
+                                            <path d="M8.5 15.5a6 6 0 0 1 7 0" />
+                                            <circle
+                                                cx="12"
+                                                cy="19"
+                                                r=".8"
+                                                fill="currentColor"
+                                                stroke="none"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <span
+                                        class="menubar__icon menubar__icon--optional"
+                                        aria-hidden="true"
+                                    >
+                                        <svg class="icon" viewBox="0 0 24 24">
+                                            <rect
+                                                x="3"
+                                                y="7"
+                                                width="16"
+                                                height="10"
+                                                rx="2.5"
+                                            />
+                                            <path d="M21 10v4" />
+                                            <rect
+                                                x="5.5"
+                                                y="9.5"
+                                                width="9"
+                                                height="5"
+                                                rx="1"
+                                                fill="currentColor"
+                                                stroke="none"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <span
+                                        class="menubar__icon menubar__icon--optional"
+                                        aria-hidden="true"
+                                    >
+                                        <svg class="icon" viewBox="0 0 24 24">
+                                            <circle
+                                                cx="10.5"
+                                                cy="10.5"
+                                                r="5.5"
+                                            />
+                                            <path d="m15 15 5 5" />
+                                        </svg>
+                                    </span>
+                                    <span
+                                        class="menubar__icon menubar__icon--optional"
+                                        aria-hidden="true"
+                                    >
+                                        <svg class="icon" viewBox="0 0 24 24">
+                                            <rect
+                                                x="3"
+                                                y="4"
+                                                width="18"
+                                                height="7"
+                                                rx="3.5"
+                                            />
+                                            <rect
+                                                x="3"
+                                                y="13"
+                                                width="18"
+                                                height="7"
+                                                rx="3.5"
+                                            />
+                                            <circle
+                                                cx="17"
+                                                cy="7.5"
+                                                r="1.5"
+                                                fill="currentColor"
+                                                stroke="none"
+                                            />
+                                            <circle
+                                                cx="7"
+                                                cy="16.5"
+                                                r="1.5"
+                                                fill="currentColor"
+                                                stroke="none"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <span class="menubar__date" data-clock
+                                        >Mon 21 Dec 9:41</span
+                                    >
+                                </div>
+                            </div>
+
+                            <div
+                                class="status-menu"
+                                id="status-menu"
+                                role="menu"
+                                aria-label="WallSwitch"
+                                data-status-menu
+                                hidden
+                            >
+                                <button
+                                    type="button"
+                                    class="status-menu__item"
+                                    role="menuitem"
+                                    data-toggle-appearance
+                                >
+                                    <svg
+                                        class="icon status-menu__icon status-menu__icon--moon"
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"
+                                        />
+                                    </svg>
+                                    <svg
+                                        class="icon status-menu__icon status-menu__icon--sun"
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="12" cy="12" r="4" />
+                                        <path
+                                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                                        />
+                                    </svg>
+                                    <span data-menu-switch-label
+                                        >Switch to Dark Mode</span
+                                    >
+                                </button>
+                                <div
+                                    class="status-menu__separator"
+                                    role="separator"
+                                ></div>
+                                <button
+                                    type="button"
+                                    class="status-menu__item"
+                                    role="menuitem"
+                                    data-open-app
+                                    data-i18n="openApp"
+                                >
+                                    Open WallSwitch
+                                </button>
+                                <div
+                                    class="status-menu__separator"
+                                    role="separator"
+                                ></div>
+                                <button
+                                    type="button"
+                                    class="status-menu__item"
+                                    role="menuitem"
+                                    data-quit-menu
+                                    data-i18n="quit"
+                                >
+                                    Quit WallSwitch
+                                </button>
+                            </div>
+
+                            <div class="desktop">
+                                <div class="window-wrap">
+                                    <div
+                                        class="app-window"
+                                        tabindex="-1"
+                                        role="group"
+                                        aria-label="WallSwitch"
+                                    >
+                                        <div class="traffic-lights">
+                                            <button
+                                                type="button"
+                                                class="traffic-light traffic-light--close"
+                                                data-close-window
+                                                data-i18n-aria="close"
+                                                aria-label="Close"
+                                            ></button>
+                                            <span
+                                                class="traffic-light traffic-light--min"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <span
+                                                class="traffic-light traffic-light--zoom"
+                                                aria-hidden="true"
+                                            ></span>
+                                        </div>
+
+                                        <div class="app-window__content">
+                                            <header class="app-header">
+                                                <img
+                                                    src="/icon.png"
+                                                    width="40"
+                                                    height="40"
+                                                    alt=""
+                                                    class="app-header__icon"
+                                                />
+                                                <div class="app-header__text">
+                                                    <span
+                                                        class="app-header__title"
+                                                        >WallSwitch</span
+                                                    >
+                                                    <span
+                                                        class="app-header__subtitle"
+                                                        data-i18n="subtitle"
+                                                        >Follows your system
+                                                        appearance</span
+                                                    >
+                                                </div>
+                                            </header>
+
+                                            <div class="wallpaper-cards">
+                                                <article
+                                                    class="wallpaper-card wallpaper-card--light"
+                                                    data-card="light"
+                                                >
+                                                    <header
+                                                        class="wallpaper-card__header"
+                                                    >
+                                                        <span
+                                                            class="wallpaper-card__icon wallpaper-card__icon--light"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                            >
+                                                                <circle
+                                                                    cx="12"
+                                                                    cy="12"
+                                                                    r="4"
+                                                                />
+                                                                <path
+                                                                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                                                                />
+                                                            </svg>
+                                                        </span>
+                                                        <span
+                                                            class="wallpaper-card__title"
+                                                            data-i18n="lightMode"
+                                                            >Light Mode</span
+                                                        >
+                                                        <span
+                                                            class="active-badge"
+                                                        >
+                                                            <span
+                                                                class="active-badge__dot"
+                                                            ></span
+                                                            ><span
+                                                                data-i18n="active"
+                                                                >Active</span
+                                                            >
+                                                        </span>
+                                                    </header>
+                                                    <button
+                                                        type="button"
+                                                        class="wallpaper-card__preview"
+                                                        data-set-mode="light"
+                                                        data-i18n-aria="switchLight"
+                                                        aria-label="Switch to Light Mode"
+                                                        aria-pressed="true"
+                                                    >
+                                                        <img
+                                                            src="/wallpapers/light.webp"
+                                                            class="is-loaded"
+                                                            data-card-wallpaper="light"
+                                                            alt=""
+                                                            width="2400"
+                                                            height="1500"
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                        />
+                                                        <span
+                                                            class="wallpaper-card__placeholder"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                            >
+                                                                <circle
+                                                                    cx="12"
+                                                                    cy="12"
+                                                                    r="4"
+                                                                />
+                                                                <path
+                                                                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                                                                />
+                                                            </svg>
+                                                        </span>
+                                                    </button>
+                                                    <p
+                                                        class="wallpaper-card__filename"
+                                                        data-filename="light"
+                                                    >
+                                                        dunes.webp
+                                                    </p>
+                                                    <div
+                                                        class="wallpaper-card__actions"
+                                                    >
+                                                        <button
+                                                            type="button"
+                                                            class="glass-button"
+                                                            data-choose="light"
+                                                            aria-label="Choose image for Light Mode"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                                aria-hidden="true"
+                                                            >
+                                                                <rect
+                                                                    x="3"
+                                                                    y="4"
+                                                                    width="18"
+                                                                    height="16"
+                                                                    rx="2.5"
+                                                                />
+                                                                <circle
+                                                                    cx="8.5"
+                                                                    cy="9.5"
+                                                                    r="1.5"
+                                                                />
+                                                                <path
+                                                                    d="m3.5 17 5.5-5 4 3.5 3-2.5 4.5 4"
+                                                                />
+                                                            </svg>
+                                                            <span
+                                                                data-i18n="chooseImage"
+                                                                >Choose
+                                                                Image…</span
+                                                            >
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            class="trash-button"
+                                                            data-remove="light"
+                                                            aria-label="Remove image for Light Mode"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                                aria-hidden="true"
+                                                            >
+                                                                <path
+                                                                    d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"
+                                                                />
+                                                                <path
+                                                                    d="M10 11v5M14 11v5"
+                                                                />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                </article>
+
+                                                <article
+                                                    class="wallpaper-card wallpaper-card--dark"
+                                                    data-card="dark"
+                                                >
+                                                    <header
+                                                        class="wallpaper-card__header"
+                                                    >
+                                                        <span
+                                                            class="wallpaper-card__icon wallpaper-card__icon--dark"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                            >
+                                                                <path
+                                                                    d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"
+                                                                />
+                                                            </svg>
+                                                        </span>
+                                                        <span
+                                                            class="wallpaper-card__title"
+                                                            data-i18n="darkMode"
+                                                            >Dark Mode</span
+                                                        >
+                                                        <span
+                                                            class="active-badge"
+                                                        >
+                                                            <span
+                                                                class="active-badge__dot"
+                                                            ></span
+                                                            ><span
+                                                                data-i18n="active"
+                                                                >Active</span
+                                                            >
+                                                        </span>
+                                                    </header>
+                                                    <button
+                                                        type="button"
+                                                        class="wallpaper-card__preview"
+                                                        data-set-mode="dark"
+                                                        data-i18n-aria="switchDark"
+                                                        aria-label="Switch to Dark Mode"
+                                                        aria-pressed="false"
+                                                    >
+                                                        <img
+                                                            data-card-wallpaper="dark"
+                                                            alt=""
+                                                            width="2400"
+                                                            height="1500"
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                        />
+                                                        <span
+                                                            class="wallpaper-card__placeholder"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                            >
+                                                                <path
+                                                                    d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"
+                                                                />
+                                                            </svg>
+                                                        </span>
+                                                    </button>
+                                                    <p
+                                                        class="wallpaper-card__filename"
+                                                        data-filename="dark"
+                                                    >
+                                                        ridge.webp
+                                                    </p>
+                                                    <div
+                                                        class="wallpaper-card__actions"
+                                                    >
+                                                        <button
+                                                            type="button"
+                                                            class="glass-button"
+                                                            data-choose="dark"
+                                                            aria-label="Choose image for Dark Mode"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                                aria-hidden="true"
+                                                            >
+                                                                <rect
+                                                                    x="3"
+                                                                    y="4"
+                                                                    width="18"
+                                                                    height="16"
+                                                                    rx="2.5"
+                                                                />
+                                                                <circle
+                                                                    cx="8.5"
+                                                                    cy="9.5"
+                                                                    r="1.5"
+                                                                />
+                                                                <path
+                                                                    d="m3.5 17 5.5-5 4 3.5 3-2.5 4.5 4"
+                                                                />
+                                                            </svg>
+                                                            <span
+                                                                data-i18n="chooseImage"
+                                                                >Choose
+                                                                Image…</span
+                                                            >
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            class="trash-button"
+                                                            data-remove="dark"
+                                                            aria-label="Remove image for Dark Mode"
+                                                        >
+                                                            <svg
+                                                                class="icon"
+                                                                viewBox="0 0 24 24"
+                                                                aria-hidden="true"
+                                                            >
+                                                                <path
+                                                                    d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"
+                                                                />
+                                                                <path
+                                                                    d="M10 11v5M14 11v5"
+                                                                />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                </article>
+                                            </div>
+
+                                            <p class="app-status"></p>
+
+                                            <div class="settings-card">
+                                                <div class="setting-row">
+                                                    <span
+                                                        class="setting-icon"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <svg
+                                                            class="icon"
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <path d="M12 3v9" />
+                                                            <path
+                                                                d="M7 6.5a8 8 0 1 0 10 0"
+                                                            />
+                                                        </svg>
+                                                    </span>
+                                                    <span
+                                                        class="setting-label"
+                                                        id="setting-login-label"
+                                                        data-i18n="openAtLogin"
+                                                        >Open at login</span
+                                                    >
+                                                    <button
+                                                        type="button"
+                                                        class="switch is-on"
+                                                        role="switch"
+                                                        aria-checked="true"
+                                                        aria-labelledby="setting-login-label"
+                                                        data-setting="login"
+                                                    >
+                                                        <span
+                                                            class="switch__knob"
+                                                        ></span>
+                                                    </button>
+                                                </div>
+                                                <div
+                                                    class="settings-divider"
+                                                ></div>
+                                                <div class="setting-row">
+                                                    <span
+                                                        class="setting-icon"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <svg
+                                                            class="icon"
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <rect
+                                                                x="3"
+                                                                y="4"
+                                                                width="18"
+                                                                height="16"
+                                                                rx="2.5"
+                                                            />
+                                                            <path
+                                                                d="M3 14h18"
+                                                            />
+                                                        </svg>
+                                                    </span>
+                                                    <span
+                                                        class="setting-label"
+                                                        id="setting-dock-label"
+                                                        data-i18n="dock"
+                                                        >Show icon in Dock</span
+                                                    >
+                                                    <button
+                                                        type="button"
+                                                        class="switch"
+                                                        role="switch"
+                                                        aria-checked="false"
+                                                        aria-labelledby="setting-dock-label"
+                                                        data-setting="dock"
+                                                    >
+                                                        <span
+                                                            class="switch__knob"
+                                                        ></span>
+                                                    </button>
+                                                </div>
+                                                <div
+                                                    class="settings-divider"
+                                                ></div>
+                                                <div class="setting-row">
+                                                    <span
+                                                        class="setting-icon"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <svg
+                                                            class="icon"
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <rect
+                                                                x="3"
+                                                                y="5"
+                                                                width="18"
+                                                                height="14"
+                                                                rx="2.5"
+                                                            />
+                                                            <path d="M3 9h18" />
+                                                        </svg>
+                                                    </span>
+                                                    <span
+                                                        class="setting-label"
+                                                        id="setting-menubar-label"
+                                                        data-i18n="menuBar"
+                                                        >Show icon in menu
+                                                        bar</span
+                                                    >
+                                                    <button
+                                                        type="button"
+                                                        class="switch is-on"
+                                                        role="switch"
+                                                        aria-checked="true"
+                                                        aria-labelledby="setting-menubar-label"
+                                                        data-setting="menubar"
+                                                    >
+                                                        <span
+                                                            class="switch__knob"
+                                                        ></span>
+                                                    </button>
+                                                </div>
+                                                <div
+                                                    class="settings-divider"
+                                                ></div>
+                                                <div class="setting-row">
+                                                    <span
+                                                        class="setting-icon"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <svg
+                                                            class="icon"
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <circle
+                                                                cx="12"
+                                                                cy="12"
+                                                                r="8.5"
+                                                            />
+                                                            <path
+                                                                d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5Z"
+                                                            />
+                                                        </svg>
+                                                    </span>
+                                                    <span
+                                                        class="setting-label"
+                                                        id="setting-language-label"
+                                                        data-i18n="language"
+                                                        >Language</span
+                                                    >
+                                                    <span
+                                                        class="language-select"
+                                                    >
+                                                        <select
+                                                            data-language
+                                                            aria-labelledby="setting-language-label"
+                                                        >
+                                                            <option
+                                                                value="system"
+                                                            >
+                                                                System Default
+                                                            </option>
+                                                            <option
+                                                                value="en"
+                                                                selected
+                                                            >
+                                                                English
+                                                            </option>
+                                                            <option value="fr">
+                                                                Français
+                                                            </option>
+                                                            <option value="es">
+                                                                Español
+                                                            </option>
+                                                            <option value="de">
+                                                                Deutsch
+                                                            </option>
+                                                        </select>
+                                                        <svg
+                                                            class="icon"
+                                                            viewBox="0 0 24 24"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <path
+                                                                d="m8 9 4-4 4 4M8 15l4 4 4-4"
+                                                            />
+                                                        </svg>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <div class="app-issue"></div>
+
+                                            <footer class="app-footer">
+                                                <span
+                                                    class="app-version"
+                                                    data-app-version
+                                                    hidden
+                                                ></span>
+                                                <button
+                                                    type="button"
+                                                    class="app-quit"
+                                                    data-quit-button
+                                                >
+                                                    <svg
+                                                        class="icon"
+                                                        viewBox="0 0 24 24"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path d="M12 3v9" />
+                                                        <path
+                                                            d="M7 6.5a8 8 0 1 0 10 0"
+                                                        />
+                                                    </svg>
+                                                    <span data-i18n="quit"
+                                                        >Quit WallSwitch</span
+                                                    >
+                                                </button>
+                                            </footer>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dock">
+                                    <span
+                                        class="dock__item dock__item--finder"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="dock__glyph"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                d="M8 9.5v2M16 9.5v2M7.5 15c2.8 2.2 6.2 2.2 9 0"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.6"
+                                                stroke-linecap="round"
+                                            />
+                                        </svg>
+                                        <span class="dock__dot"></span>
+                                    </span>
+                                    <span
+                                        class="dock__item dock__item--safari"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="dock__glyph"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <circle
+                                                cx="12"
+                                                cy="12"
+                                                r="8.5"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.4"
+                                            />
+                                            <path
+                                                d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9 4.9-2.1Z"
+                                                fill="currentColor"
+                                            />
+                                        </svg>
+                                        <span class="dock__dot"></span>
+                                    </span>
+                                    <span
+                                        class="dock__item dock__item--mail dock__item--optional"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="dock__glyph"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <rect
+                                                x="4"
+                                                y="6"
+                                                width="16"
+                                                height="12"
+                                                rx="2.5"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.4"
+                                            />
+                                            <path
+                                                d="m5 7.5 7 5.5 7-5.5"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.4"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <span
+                                        class="dock__item dock__item--photos dock__item--optional"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="dock__glyph"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <circle
+                                                cx="12"
+                                                cy="7"
+                                                r="2.6"
+                                                fill="#f3b23f"
+                                            />
+                                            <circle
+                                                cx="17"
+                                                cy="12"
+                                                r="2.6"
+                                                fill="#e46a72"
+                                            />
+                                            <circle
+                                                cx="12"
+                                                cy="17"
+                                                r="2.6"
+                                                fill="#6f8be8"
+                                            />
+                                            <circle
+                                                cx="7"
+                                                cy="12"
+                                                r="2.6"
+                                                fill="#61b98b"
+                                            />
+                                            <circle
+                                                cx="12"
+                                                cy="12"
+                                                r="2.4"
+                                                fill="#f7f3ea"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <span
+                                        class="dock__item dock__item--music dock__item--optional"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="dock__glyph"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                d="M10 17V7l7-2v10"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.6"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                            <ellipse
+                                                cx="8"
+                                                cy="18"
+                                                rx="2.5"
+                                                ry="2"
+                                                fill="currentColor"
+                                            />
+                                            <ellipse
+                                                cx="15"
+                                                cy="16"
+                                                rx="2.5"
+                                                ry="2"
+                                                fill="currentColor"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <span
+                                        class="dock__item dock__item--settings"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="dock__glyph"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                d="m12 3 1.3 2.4 2.7-.4 1.1 2.5 2.4 1.3-.4 2.7 1.9 2-1.9 2 .4 2.7-2.4 1.3-1.1 2.5-2.7-.4L12 21l-1.3-2.4-2.7.4-1.1-2.5L4.5 15l.4-2.7-1.9-2 1.9-2-.4-2.7 2.4-1.3 1.1-2.5 2.7.4L12 3Z"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.2"
+                                                stroke-linejoin="round"
+                                            />
+                                            <circle
+                                                cx="12"
+                                                cy="12"
+                                                r="2.4"
+                                                fill="currentColor"
+                                            />
+                                        </svg>
+                                    </span>
+                                    <button
+                                        type="button"
+                                        class="dock__item dock__item--wallswitch"
+                                        data-dock-wallswitch
+                                        data-i18n-aria="openApp"
+                                        aria-label="Open WallSwitch"
+                                        hidden
+                                    >
+                                        <img
+                                            src="/icon.png"
+                                            width="40"
+                                            height="40"
+                                            alt=""
+                                        />
+                                        <span class="dock__dot"></span>
+                                    </button>
+                                    <span
+                                        class="dock__divider"
+                                        aria-hidden="true"
+                                    ></span>
+                                    <span
+                                        class="dock__item dock__item--trash"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            class="dock__glyph"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                d="M6 7h12l-1 12H7L6 7Z"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.4"
+                                                stroke-linejoin="round"
+                                            />
+                                            <path
+                                                d="M9 7V5h6v2M10 10v6M14 10v6"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.4"
+                                                stroke-linecap="round"
+                                            />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="relaunch" data-relaunch>
+                                <img
+                                    src="/icon.png"
+                                    width="64"
+                                    height="64"
+                                    alt=""
+                                    class="relaunch__icon"
+                                />
+                                <p class="relaunch__title">WallSwitch</p>
+                                <button
+                                    type="button"
+                                    class="relaunch__button"
+                                    data-reopen
+                                    data-i18n="openApp"
+                                >
+                                    Open WallSwitch
+                                </button>
+                            </div>
+
+                            <div class="chooser" data-chooser hidden>
+                                <div
+                                    class="chooser__backdrop"
+                                    data-chooser-cancel
+                                ></div>
+                                <section
+                                    class="chooser__panel"
+                                    role="dialog"
+                                    aria-modal="true"
+                                    aria-labelledby="chooser-title"
+                                >
+                                    <header class="chooser__header">
+                                        <h3
+                                            class="chooser__title"
+                                            id="chooser-title"
+                                            data-chooser-title
+                                        >
+                                            Choose an image for Light Mode.
+                                        </h3>
+                                    </header>
+                                    <form
+                                        class="chooser__form"
+                                        data-chooser-form
+                                    >
+                                        <fieldset class="chooser__grid">
+                                            <legend class="sr-only">
+                                                Demo wallpapers
+                                            </legend>
+                                            <label class="chooser__item">
+                                                <input
+                                                    class="sr-only chooser__input"
+                                                    type="radio"
+                                                    name="demo-wallpaper"
+                                                    value="dunes"
+                                                />
+                                                <span class="chooser__thumb">
+                                                    <img
+                                                        data-chooser-src="wallpapers/light.webp"
+                                                        alt=""
+                                                        width="480"
+                                                        height="300"
+                                                        decoding="async"
+                                                    />
+                                                </span>
+                                                <span class="chooser__name"
+                                                    >dunes.webp</span
+                                                >
+                                            </label>
+                                            <label class="chooser__item">
+                                                <input
+                                                    class="sr-only chooser__input"
+                                                    type="radio"
+                                                    name="demo-wallpaper"
+                                                    value="ridge"
+                                                />
+                                                <span class="chooser__thumb">
+                                                    <img
+                                                        data-chooser-src="wallpapers/dark.webp"
+                                                        alt=""
+                                                        width="480"
+                                                        height="300"
+                                                        decoding="async"
+                                                    />
+                                                </span>
+                                                <span class="chooser__name"
+                                                    >ridge.webp</span
+                                                >
+                                            </label>
+                                            <label class="chooser__item">
+                                                <input
+                                                    class="sr-only chooser__input"
+                                                    type="radio"
+                                                    name="demo-wallpaper"
+                                                    value="coast"
+                                                />
+                                                <span class="chooser__thumb">
+                                                    <img
+                                                        data-chooser-src="wallpapers/coast.webp"
+                                                        alt=""
+                                                        width="480"
+                                                        height="300"
+                                                        decoding="async"
+                                                    />
+                                                </span>
+                                                <span class="chooser__name"
+                                                    >coast.webp</span
+                                                >
+                                            </label>
+                                            <label class="chooser__item">
+                                                <input
+                                                    class="sr-only chooser__input"
+                                                    type="radio"
+                                                    name="demo-wallpaper"
+                                                    value="forest"
+                                                />
+                                                <span class="chooser__thumb">
+                                                    <img
+                                                        data-chooser-src="wallpapers/forest.webp"
+                                                        alt=""
+                                                        width="480"
+                                                        height="300"
+                                                        decoding="async"
+                                                    />
+                                                </span>
+                                                <span class="chooser__name"
+                                                    >forest.webp</span
+                                                >
+                                            </label>
+                                        </fieldset>
+                                        <footer class="chooser__actions">
+                                            <button
+                                                type="button"
+                                                class="chooser__button"
+                                                data-chooser-cancel
+                                                data-i18n="cancel"
+                                            >
+                                                Cancel
+                                            </button>
+                                            <button
+                                                type="submit"
+                                                class="chooser__button chooser__button--primary"
+                                                data-i18n="choose"
+                                            >
+                                                Choose
+                                            </button>
+                                        </footer>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                        <figcaption>
+                            Interactive appearance preview. Your real wallpaper
+                            stays untouched.
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="features-section" id="features">
+                <div class="shell">
+                    <div class="section-heading">
+                        <p class="eyebrow">Small by design</p>
+                        <h2>One job. Done quietly.</h2>
+                        <p class="section-lede">
+                            No dashboards, no accounts, no background noise.
+                            Just the right wallpaper at the right time.
+                        </p>
+                    </div>
+
+                    <div class="feature-grid">
+                        <article class="feature">
+                            <span class="feature__index">01</span>
+                            <h3>Automatic switching</h3>
+                            <p>
+                                WallSwitch listens for macOS appearance changes
+                                and applies the matching wallpaper. No polling,
+                                no timers.
+                            </p>
+                            <span class="feature__detail"
+                                >Every connected display</span
+                            >
+                        </article>
+                        <article class="feature">
+                            <span class="feature__index">02</span>
+                            <h3>Native experience</h3>
+                            <p>
+                                A SwiftUI interface with optional menu bar and
+                                Dock controls. Built with Apple frameworks, not
+                                a web wrapper.
+                            </p>
+                            <span class="feature__detail"
+                                >SwiftUI · AppKit · macOS 14+</span
+                            >
+                        </article>
+                        <article class="feature">
+                            <span class="feature__index">03</span>
+                            <h3>Lightweight and open</h3>
+                            <p>
+                                A focused utility with no external dependencies,
+                                released under the GPL-3.0. Small enough to stay
+                                out of your way.
+                            </p>
+                            <span class="feature__detail"
+                                >Universal binary · GPL-3.0</span
+                            >
+                        </article>
+                    </div>
+
+                    <div class="benchmark">
+                        <div class="benchmark__stats">
+                            <div class="benchmark__stat">
+                                <strong>0.0%</strong>
+                                <span>idle CPU</span>
+                            </div>
+                            <div class="benchmark__stat">
+                                <strong>35.6 MB</strong>
+                                <span>memory</span>
+                            </div>
+                            <div class="benchmark__stat">
+                                <strong>0</strong>
+                                <span>external dependencies</span>
+                            </div>
+                        </div>
+                        <p class="benchmark__note">
+                            Measured on a MacBook Pro M4 Pro, macOS 27.3.
+                            <a
+                                href="https://github.com/julien7518/WallSwitch#benchmark"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Benchmark details</a
+                            >
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="download-section" id="download">
+                <div class="shell download-section__inner">
+                    <img
+                        src="/icon.png"
+                        width="56"
+                        height="56"
+                        alt=""
+                        class="download-section__icon"
+                    />
+                    <p class="eyebrow eyebrow--dark">Download</p>
+                    <h2>Take WallSwitch home.</h2>
+                    <p class="download-section__lede">
+                        A small native utility for a desktop that keeps up with
+                        you.
+                    </p>
+
+                    <div class="release-meta">
+                        <span class="release-pill" data-release-version
+                            >Latest release</span
+                        >
+                    </div>
+
+                    <div class="download-actions">
+                        <a
+                            class="button button--dark"
+                            href="https://github.com/julien7518/WallSwitch/releases/latest"
+                            data-download
+                        >
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3v12" />
+                                <path d="m7 10 5 5 5-5" />
+                                <path d="M5 20h14" />
+                            </svg>
+                            <span data-download-label>Download DMG</span>
+                        </a>
+                        <a
+                            class="button button--outline-dark"
+                            href="https://github.com/julien7518/WallSwitch/releases"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >All releases</a
+                        >
+                    </div>
+
+                    <p class="download-compat">
+                        macOS 14 or later
+                        <span aria-hidden="true">·</span> Universal for Apple
+                        silicon and Intel
+                    </p>
+                    <p class="download-note">
+                        WallSwitch isn't notarized. On first launch, right-click
+                        the app and choose Open.
+                    </p>
+                    <a
+                        class="download-github"
+                        href="https://github.com/julien7518/WallSwitch"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View source on GitHub
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="M7 17 17 7M9 7h8v8" />
+                        </svg>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="shell site-footer__inner">
+                <div class="site-footer__brand">
+                    <img src="/icon.png" width="22" height="22" alt="" />
+                    <span>WallSwitch</span>
+                    <span class="site-footer__tagline"
+                        >A native macOS utility.</span
+                    >
+                </div>
+                <nav class="site-footer__links" aria-label="Footer">
+                    <a
+                        href="https://github.com/julien7518/WallSwitch"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >GitHub</a
+                    >
+                    <a
+                        href="https://github.com/julien7518/WallSwitch/blob/main/LICENSE"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >GPL-3.0</a
+                    >
+                    <a
+                        href="https://github.com/julien7518/WallSwitch/releases/latest"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-release-page
+                        >Latest release</a
+                    >
+                </nav>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCF8F0"/>
+      <stop offset=".38" stop-color="#F7EBD9"/>
+      <stop offset=".68" stop-color="#F0D8BA"/>
+      <stop offset="1" stop-color="#E3BE95"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="1770" cy="330" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF8" stop-opacity=".98"/>
+      <stop offset=".2" stop-color="#FFF0D2" stop-opacity=".8"/>
+      <stop offset=".52" stop-color="#FFE2B4" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#FFE2B4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmHaze" cx="520" cy="1010" r="980" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF8EC" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#FFF3E0" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#FFF3E0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="duneBack" x1="0" y1="760" x2="0" y2="1500">
+      <stop offset="0" stop-color="#F8E9D5"/>
+      <stop offset=".55" stop-color="#F0D6B6"/>
+      <stop offset="1" stop-color="#E5C29B"/>
+    </linearGradient>
+    <linearGradient id="duneMid" x1="0" y1="940" x2="0" y2="1500">
+      <stop offset="0" stop-color="#EDD1AF"/>
+      <stop offset=".5" stop-color="#DFBB94"/>
+      <stop offset="1" stop-color="#CFA47B"/>
+    </linearGradient>
+    <linearGradient id="duneFront" x1="0" y1="1120" x2="0" y2="1500">
+      <stop offset="0" stop-color="#D9AE84"/>
+      <stop offset=".52" stop-color="#C7956B"/>
+      <stop offset="1" stop-color="#A97250"/>
+    </linearGradient>
+    <linearGradient id="duneShadow" x1="0" y1="1220" x2="0" y2="1500">
+      <stop offset="0" stop-color="#B47D58" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#8A5A3F" stop-opacity=".72"/>
+    </linearGradient>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".055"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="2400" height="1500" fill="url(#sky)"/>
+  <rect width="2400" height="1500" fill="url(#warmHaze)"/>
+  <rect width="2400" height="1500" fill="url(#sunGlow)"/>
+  <circle cx="1770" cy="330" r="84" fill="#FFFDF7" opacity=".92"/>
+
+  <ellipse cx="620" cy="1020" rx="980" ry="330" fill="url(#warmHaze)" filter="url(#softBlur)" opacity=".7"/>
+
+  <path d="M0 892 C 280 842 520 780 820 820 C 1130 862 1320 910 1600 868 C 1890 824 2140 780 2400 812 L2400 1500 L0 1500 Z" fill="url(#duneBack)"/>
+  <path d="M0 892 C 280 842 520 780 820 820 C 1130 862 1320 910 1600 868 C 1890 824 2140 780 2400 812" fill="none" stroke="#FFF7EA" stroke-opacity=".5" stroke-width="3"/>
+
+  <path d="M0 1058 C 300 988 560 960 850 1002 C 1160 1048 1370 1080 1660 1010 C 1940 942 2180 982 2400 1032 L2400 1500 L0 1500 Z" fill="url(#duneMid)"/>
+  <path d="M0 1058 C 300 988 560 960 850 1002 C 1160 1048 1370 1080 1660 1010 C 1940 942 2180 982 2400 1032" fill="none" stroke="#FFF4E4" stroke-opacity=".34" stroke-width="3"/>
+
+  <path d="M0 1240 C 330 1170 600 1162 900 1218 C 1190 1272 1440 1262 1720 1188 C 1990 1116 2200 1150 2400 1198 L2400 1500 L0 1500 Z" fill="url(#duneFront)"/>
+  <path d="M0 1240 C 330 1170 600 1162 900 1218 C 1190 1272 1440 1262 1720 1188 C 1990 1116 2200 1150 2400 1198" fill="none" stroke="#FFE9CF" stroke-opacity=".3" stroke-width="3"/>
+
+  <path d="M0 1370 C 380 1320 720 1338 1050 1382 C 1400 1428 1750 1398 2060 1338 C 2190 1314 2300 1318 2400 1336 L2400 1500 L0 1500 Z" fill="url(#duneShadow)"/>
+
+  <rect width="2400" height="1500" filter="url(#grain)" opacity=".65"/>
+</svg>
