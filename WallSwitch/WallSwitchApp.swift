@@ -218,18 +218,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - Launch behaviour
 
     /// A Finder/Dock/`open` launch brings a launch Apple Event and shows the
-    /// window. An `SMAppService.mainApp` login launch has no Apple Event at all,
-    /// so it stays hidden in the background as long as the login item is
-    /// registered. A direct (development) launch with no login item still shows
-    /// the window.
+    /// window. A login-item launch is an `kAEOpenApplication` event carrying
+    /// the `keyAELaunchedAsLogInItem` parameter; it stays hidden in the
+    /// background as long as the login item is registered. A direct
+    /// (development) launch with no login item still shows the window.
     private static func shouldShowWindowOnLaunch() -> Bool {
         let launchEvent = NSAppleEventManager.shared().currentAppleEvent
-        let launchedAsLoginItem =
-            launchEvent?
-            .attributeDescriptor(
-                forKeyword: AEKeyword(keyAELaunchedAsLogInItem)
-            ) != nil
-        if launchedAsLoginItem {
+        if isLoginItemLaunch(launchEvent) {
             return false
         }
         if launchEvent != nil {
@@ -237,6 +232,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         let status = SMAppService.mainApp.status
         return status != .enabled && status != .requiresApproval
+    }
+
+    /// Login-item launches are reported through the `keyAELaunchedAsLogInItem`
+    /// parameter of the `kAEOpenApplication` launch event.
+    private static func isLoginItemLaunch(_ event: NSAppleEventDescriptor?) -> Bool {
+        guard let event else { return false }
+        guard event.eventID == kAEOpenApplication else { return false }
+        guard let parameter = event.paramDescriptor(forKeyword: keyAEPropData) else {
+            return false
+        }
+        return parameter.enumCodeValue == keyAELaunchedAsLogInItem
     }
 
     // MARK: - Main menu

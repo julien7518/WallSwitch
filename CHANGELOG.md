@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-25
+
+### Fixed
+
+- Login-item launches are now correctly detected through the launch event's `keyAELaunchedAsLogInItem` parameter, so the window no longer appears at each login session.
+
 ## [0.2.2] - 2026-12-21
 
 ### Added
